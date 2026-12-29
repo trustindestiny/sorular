@@ -30,12 +30,13 @@
     background: #f3f4f6;
   }
   .page-wrap {
-    max-width: 960px;
+    width: 96%;
+    max-width: 1440px;
     margin: 0 auto;
     background: #ffffff;
-    padding: 24px 28px 40px 28px;
+    padding: 20px 32px 40px 32px;
     min-height: 100vh;
-    box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
   }
   .doc-header {
     display: flex;
@@ -93,8 +94,8 @@
     align-items: center;
   }
   .topic-select {
-    flex: 1 1 210px;
-    max-width: 280px;
+    flex: 1 1 240px;
+    max-width: 380px;
     padding: 5px 8px;
     font-size: 8.5pt;
     font-weight: 600;
@@ -177,8 +178,8 @@
   }
   .toc-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px 7px;
   }
   .toc-card {
     display: flex;
@@ -356,7 +357,7 @@
   }
   .sim-modal {
     width: 100%;
-    max-width: 820px;
+    max-width: 960px;
     max-height: 92vh;
     background: #ffffff;
     border-radius: 10px;
@@ -703,8 +704,11 @@
     .sim-topic-grid { grid-template-columns: 1fr; }
     .rep-summary { grid-template-columns: repeat(2, 1fr); }
   }
+  @media (max-width: 1100px) {
+    .toc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 720px) {
-    .page-wrap { padding: 14px 14px 30px 14px; }
+    .page-wrap { width: 100%; padding: 14px 14px 30px 14px; }
     .toc-grid { grid-template-columns: 1fr; }
   }
   @media print {
