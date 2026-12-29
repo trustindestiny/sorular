@@ -1,0 +1,32 @@
+{
+  "name": "Anesteziyoloji ve Reanimasyon — Sınav Çalışma Soruları",
+  "short_name": "Anestezi Sorular",
+  "description": "Anesteziyoloji ve Reanimasyon 14 konu, 253 güncel kaynaklı çalışma sorusu ve sınav simülasyonu.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f4f6",
+  "theme_color": "#1f3864",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

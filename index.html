@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sınav Çalışma Soruları</title>
+<meta name="theme-color" content="#1f3864">
+<meta name="description" content="Anesteziyoloji ve Reanimasyon 14 ana konu, 253 güncel kaynaklı çalışma sorusu ve sınav simülasyonu.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anestezi Sorular">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <style>
   @page {
     size: A4 portrait;
@@ -47,6 +56,18 @@
     border-bottom: 2px solid #1f3864;
     padding-bottom: 10px;
     margin: 0 0 12px 0;
+  }
+  .doc-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .doc-emblem {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    flex: 0 0 48px;
+    box-shadow: 0 2px 6px rgba(31, 56, 100, 0.22);
   }
   .doc-header-actions {
     display: flex;
@@ -760,13 +781,17 @@
 <body>
 <div class="page-wrap">
   <header class="doc-header">
-    <div>
-      <div class="doc-kicker">Anesteziyoloji ve Reanimasyon • Uzmanlık Eğitimi</div>
-      <h1 class="doc-title">Sınav Çalışma Soruları</h1>
-      <p class="doc-subtitle">14 Ana Konu &nbsp;•&nbsp; 253 Soru &nbsp;•&nbsp; Güncel Kılavuz ve Kaynaklı Yanıtlar</p>
+    <div class="doc-brand">
+      <img src="./icon.svg" alt="A&amp;R Amblem" class="doc-emblem">
+      <div>
+        <div class="doc-kicker">Anesteziyoloji ve Reanimasyon • Uzmanlık Eğitimi</div>
+        <h1 class="doc-title">Sınav Çalışma Soruları</h1>
+        <p class="doc-subtitle">14 Ana Konu &nbsp;•&nbsp; 253 Soru &nbsp;•&nbsp; Güncel Kılavuz ve Kaynaklı Yanıtlar</p>
+      </div>
     </div>
     <div class="doc-header-actions">
       <button class="action-btn sim-btn" onclick="openSimulation()">Simülasyon</button>
+      <button class="action-btn hidden" id="installPwaBtn" onclick="installPwa()">Uygulamayı Yükle</button>
       <button class="action-btn" onclick="window.print()">PDF</button>
     </div>
   </header>
@@ -5003,6 +5028,48 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
       closeSimulation();
     }
   });
+
+  // ===================== PWA INSTALL & SERVICE WORKER =====================
+  let deferredInstallPrompt = null;
+  const installPwaBtn = document.getElementById('installPwaBtn');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+  if (!isStandalone && isIos && installPwaBtn) {
+    installPwaBtn.classList.remove('hidden');
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (!isStandalone && installPwaBtn) {
+      installPwaBtn.classList.remove('hidden');
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    if (installPwaBtn) installPwaBtn.classList.add('hidden');
+  });
+
+  async function installPwa() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (choice && choice.outcome === 'accepted' && installPwaBtn) {
+        installPwaBtn.classList.add('hidden');
+      }
+    } else if (isIos) {
+      alert('iPhone / iPad için Safari alt menüdeki "Paylaş" simgesine dokunup "Ana Ekrana Ekle" seçeneğini kullanabilirsiniz.');
+    }
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 </script>
 </body>
 </html>
