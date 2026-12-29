@@ -151,6 +151,31 @@
     color: #6b7280;
     white-space: nowrap;
   }
+  .search-scope {
+    display: inline-flex;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+  .scope-btn {
+    padding: 5px 8px;
+    font-size: 7.9pt;
+    font-weight: 600;
+    color: #475569;
+    background: transparent;
+    border: none;
+    border-right: 1px solid #e2e8f0;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .scope-btn:last-child { border-right: none; }
+  .scope-btn:hover { background: #eef2f7; }
+  .scope-btn.active {
+    background: #1f3864;
+    color: #ffffff;
+  }
   /* TOC (compact 2-column card grid) */
   .toc-box {
     background: #f8fafc;
@@ -750,6 +775,11 @@
   <div class="toolbar">
     <div class="toolbar-row">
       <input type="text" id="searchInput" class="search-input" placeholder="Ara (soru, hoca, yanıt)...">
+      <div class="search-scope" role="group" aria-label="Arama kapsamı">
+        <button type="button" class="scope-btn active" data-scope="all" onclick="setSearchScope('all')">Tümü</button>
+        <button type="button" class="scope-btn" data-scope="question" onclick="setSearchScope('question')">Soru</button>
+        <button type="button" class="scope-btn" data-scope="answer" onclick="setSearchScope('answer')">Yanıt</button>
+      </div>
       <button type="button" class="action-btn sim-btn" id="showAllBtn" onclick="selectTopic('all')">Tümünü Göster</button>
       <span class="match-info" id="matchInfo">253/253</span>
     </div>
@@ -4515,6 +4545,7 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
 
 <script>
   let activeTopic = 'all';
+  let searchScope = 'all'; // 'all' | 'question' | 'answer'
   let answersCollapsed = false;
 
   const searchInput = document.getElementById('searchInput');
@@ -4522,6 +4553,21 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
   const matchInfo = document.getElementById('matchInfo');
   const tocBox = document.getElementById('tocBox');
   const toggleAllBtn = document.getElementById('toggleAllBtn');
+
+  function setSearchScope(scope) {
+    searchScope = scope;
+    document.querySelectorAll('.scope-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.scope === scope);
+    });
+    if (scope === 'question') {
+      searchInput.placeholder = 'Yalnızca sorularda ara...';
+    } else if (scope === 'answer') {
+      searchInput.placeholder = 'Yalnızca yanıtlarda ara...';
+    } else {
+      searchInput.placeholder = 'Ara (soru, hoca, yanıt)...';
+    }
+    applyFilters();
+  }
 
   function applyFilters() {
     const q = searchInput.value.trim().toLocaleLowerCase('tr-TR');
@@ -4535,8 +4581,15 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
       }
       let secVisible = 0;
       sec.querySelectorAll('.qa-block').forEach(blk => {
-        const text = blk.textContent.toLocaleLowerCase('tr-TR');
-        const show = (!q || text.includes(q));
+        let targetText = '';
+        if (searchScope === 'question') {
+          targetText = blk.querySelector('.question').textContent;
+        } else if (searchScope === 'answer') {
+          targetText = blk.querySelector('.ai-answer').textContent;
+        } else {
+          targetText = blk.textContent;
+        }
+        const show = (!q || targetText.toLocaleLowerCase('tr-TR').includes(q));
         blk.classList.toggle('hidden', !show);
         if (show) {
           secVisible++;
