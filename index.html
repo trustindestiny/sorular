@@ -189,14 +189,25 @@
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 5px;
-    text-decoration: none;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
     color: #111827;
-    transition: border-color 0.14s, background 0.14s;
+    transition: border-color 0.14s, background 0.14s, box-shadow 0.14s;
     break-inside: avoid;
   }
   .toc-card:hover {
     border-color: #1f3864;
     background: #f1f5fb;
+  }
+  .toc-card.active {
+    border-color: #1f3864;
+    background: #e6eef9;
+    box-shadow: 0 0 0 1px #1f3864 inset;
+  }
+  .toc-card.active .toc-count {
+    background: #1f3864;
+    color: #ffffff;
   }
   .toc-num {
     flex: 0 0 18px;
@@ -738,10 +749,8 @@
 
   <div class="toolbar">
     <div class="toolbar-row">
-      <select id="topicSelect" class="topic-select" aria-label="Konu seç">
-        <option value="all">Tüm Konular (253)</option><option value="preop-monitor-cihaz-hukuk">1. Preoperatif Değerlendirme, Monitörizasyon, Anestezi Cihazı ve Hukuk (21)</option><option value="hava-yolu">2. Hava Yolu Yönetimi, Zor Entübasyon ve Aspirasyon (16)</option><option value="farmakoloji">3. Anestezi Farmakolojisi (IV, İnhaler, Kas Gevşeticiler ve Sedasyon) (18)</option><option value="lokal-anestezikler-last">4. Lokal Anestezikler, LAST ve Methemoglobinemi (9)</option><option value="noroaksiyel">5. Nöroaksiyel Bloklar (Spinal, Epidural, KSE, Kaudal ve Antikoagülanlar) (26)</option><option value="periferik-fasyal-bloklar">6. Periferik Sinir ve Fasyal Plan Blokları (Toraks, Gövde, Lomber, Ekstremite) (26)</option><option value="solunum-mv-ards-koah">7. Solunum Fizyolojisi, Mekanik Ventilasyon, ARDS ve KOAH (34)</option><option value="grafi-toraks-travma">8. Akciğer Grafisi, Pnömotoraks ve Toraks Travmaları (11)</option><option value="kan-transfuzyonu">9. Kan Transfüzyonu, Masif Transfüzyon ve Koagülasyon (9)</option><option value="kvs-sok-aritmi-kpr">10. Kardiyovasküler Sistem, Şok, Aritmiler, KPB ve Resüsitasyon (KPR / ERC) (15)</option><option value="sepsis-asitbaz-endokrin-rrt-nutrisyon">11. Sepsis, Asit-Baz, Endokrin, Renal (RRT) ve Yoğun Bakım Nütrisyonu (23)</option><option value="noroanestezi-beyin-olumu">12. Nöroanestezi ve Beyin Ölümü (8)</option><option value="obstetrik-pediatrik">13. Obstetrik ve Pediatrik Anestezi (10)</option><option value="ozel-cerrahiler">14. Özel Cerrahilerde Anestezi (Laparoskopi, Obezite, Nakil, HIPEC, Travma, Göz, Üroloji) (27)</option>
-      </select>
       <input type="text" id="searchInput" class="search-input" placeholder="Ara (soru, hoca, yanıt)...">
+      <button type="button" class="action-btn sim-btn" id="showAllBtn" onclick="selectTopic('all')">Tümünü Göster</button>
       <span class="match-info" id="matchInfo">253/253</span>
     </div>
   </div>
@@ -752,7 +761,7 @@
       <span>14 Konu • 253 Soru</span>
     </div>
     <div class="toc-grid">
-      <a class="toc-card" href="#preop-monitor-cihaz-hukuk" onclick="selectTopic('all')">  <span class="toc-num">1</span>  <span class="toc-text"><span class="toc-main">Preoperatif Değerlendirme, Monitörizasyon, Anestezi Cihazı ve Hukuk</span></span>  <span class="toc-count">21</span></a><a class="toc-card" href="#hava-yolu" onclick="selectTopic('all')">  <span class="toc-num">2</span>  <span class="toc-text"><span class="toc-main">Hava Yolu Yönetimi, Zor Entübasyon ve Aspirasyon</span></span>  <span class="toc-count">16</span></a><a class="toc-card" href="#farmakoloji" onclick="selectTopic('all')">  <span class="toc-num">3</span>  <span class="toc-text"><span class="toc-main">Anestezi Farmakolojisi</span><span class="toc-sub">IV, İnhaler, Kas Gevşeticiler ve Sedasyon</span></span>  <span class="toc-count">18</span></a><a class="toc-card" href="#lokal-anestezikler-last" onclick="selectTopic('all')">  <span class="toc-num">4</span>  <span class="toc-text"><span class="toc-main">Lokal Anestezikler, LAST ve Methemoglobinemi</span></span>  <span class="toc-count">9</span></a><a class="toc-card" href="#noroaksiyel" onclick="selectTopic('all')">  <span class="toc-num">5</span>  <span class="toc-text"><span class="toc-main">Nöroaksiyel Bloklar</span><span class="toc-sub">Spinal, Epidural, KSE, Kaudal ve Antikoagülanlar</span></span>  <span class="toc-count">26</span></a><a class="toc-card" href="#periferik-fasyal-bloklar" onclick="selectTopic('all')">  <span class="toc-num">6</span>  <span class="toc-text"><span class="toc-main">Periferik Sinir ve Fasyal Plan Blokları</span><span class="toc-sub">Toraks, Gövde, Lomber, Ekstremite</span></span>  <span class="toc-count">26</span></a><a class="toc-card" href="#solunum-mv-ards-koah" onclick="selectTopic('all')">  <span class="toc-num">7</span>  <span class="toc-text"><span class="toc-main">Solunum Fizyolojisi, Mekanik Ventilasyon, ARDS ve KOAH</span></span>  <span class="toc-count">34</span></a><a class="toc-card" href="#grafi-toraks-travma" onclick="selectTopic('all')">  <span class="toc-num">8</span>  <span class="toc-text"><span class="toc-main">Akciğer Grafisi, Pnömotoraks ve Toraks Travmaları</span></span>  <span class="toc-count">11</span></a><a class="toc-card" href="#kan-transfuzyonu" onclick="selectTopic('all')">  <span class="toc-num">9</span>  <span class="toc-text"><span class="toc-main">Kan Transfüzyonu, Masif Transfüzyon ve Koagülasyon</span></span>  <span class="toc-count">9</span></a><a class="toc-card" href="#kvs-sok-aritmi-kpr" onclick="selectTopic('all')">  <span class="toc-num">10</span>  <span class="toc-text"><span class="toc-main">Kardiyovasküler Sistem, Şok, Aritmiler, KPB ve Resüsitasyon</span><span class="toc-sub">KPR / ERC</span></span>  <span class="toc-count">15</span></a><a class="toc-card" href="#sepsis-asitbaz-endokrin-rrt-nutrisyon" onclick="selectTopic('all')">  <span class="toc-num">11</span>  <span class="toc-text"><span class="toc-main">Sepsis, Asit-Baz, Endokrin, Renal (RRT) ve Yoğun Bakım Nütrisyonu</span></span>  <span class="toc-count">23</span></a><a class="toc-card" href="#noroanestezi-beyin-olumu" onclick="selectTopic('all')">  <span class="toc-num">12</span>  <span class="toc-text"><span class="toc-main">Nöroanestezi ve Beyin Ölümü</span></span>  <span class="toc-count">8</span></a><a class="toc-card" href="#obstetrik-pediatrik" onclick="selectTopic('all')">  <span class="toc-num">13</span>  <span class="toc-text"><span class="toc-main">Obstetrik ve Pediatrik Anestezi</span></span>  <span class="toc-count">10</span></a><a class="toc-card" href="#ozel-cerrahiler" onclick="selectTopic('all')">  <span class="toc-num">14</span>  <span class="toc-text"><span class="toc-main">Özel Cerrahilerde Anestezi</span><span class="toc-sub">Laparoskopi, Obezite, Nakil, HIPEC, Travma, Göz, Üroloji</span></span>  <span class="toc-count">27</span></a>
+      <button type="button" class="toc-card" data-topic="preop-monitor-cihaz-hukuk" onclick="selectTopic('preop-monitor-cihaz-hukuk')">  <span class="toc-num">1</span>  <span class="toc-text"><span class="toc-main">Preoperatif Değerlendirme, Monitörizasyon, Anestezi Cihazı ve Hukuk</span></span>  <span class="toc-count">21</span></button><button type="button" class="toc-card" data-topic="hava-yolu" onclick="selectTopic('hava-yolu')">  <span class="toc-num">2</span>  <span class="toc-text"><span class="toc-main">Hava Yolu Yönetimi, Zor Entübasyon ve Aspirasyon</span></span>  <span class="toc-count">16</span></button><button type="button" class="toc-card" data-topic="farmakoloji" onclick="selectTopic('farmakoloji')">  <span class="toc-num">3</span>  <span class="toc-text"><span class="toc-main">Anestezi Farmakolojisi</span><span class="toc-sub">IV, İnhaler, Kas Gevşeticiler ve Sedasyon</span></span>  <span class="toc-count">18</span></button><button type="button" class="toc-card" data-topic="lokal-anestezikler-last" onclick="selectTopic('lokal-anestezikler-last')">  <span class="toc-num">4</span>  <span class="toc-text"><span class="toc-main">Lokal Anestezikler, LAST ve Methemoglobinemi</span></span>  <span class="toc-count">9</span></button><button type="button" class="toc-card" data-topic="noroaksiyel" onclick="selectTopic('noroaksiyel')">  <span class="toc-num">5</span>  <span class="toc-text"><span class="toc-main">Nöroaksiyel Bloklar</span><span class="toc-sub">Spinal, Epidural, KSE, Kaudal ve Antikoagülanlar</span></span>  <span class="toc-count">26</span></button><button type="button" class="toc-card" data-topic="periferik-fasyal-bloklar" onclick="selectTopic('periferik-fasyal-bloklar')">  <span class="toc-num">6</span>  <span class="toc-text"><span class="toc-main">Periferik Sinir ve Fasyal Plan Blokları</span><span class="toc-sub">Toraks, Gövde, Lomber, Ekstremite</span></span>  <span class="toc-count">26</span></button><button type="button" class="toc-card" data-topic="solunum-mv-ards-koah" onclick="selectTopic('solunum-mv-ards-koah')">  <span class="toc-num">7</span>  <span class="toc-text"><span class="toc-main">Solunum Fizyolojisi, Mekanik Ventilasyon, ARDS ve KOAH</span></span>  <span class="toc-count">34</span></button><button type="button" class="toc-card" data-topic="grafi-toraks-travma" onclick="selectTopic('grafi-toraks-travma')">  <span class="toc-num">8</span>  <span class="toc-text"><span class="toc-main">Akciğer Grafisi, Pnömotoraks ve Toraks Travmaları</span></span>  <span class="toc-count">11</span></button><button type="button" class="toc-card" data-topic="kan-transfuzyonu" onclick="selectTopic('kan-transfuzyonu')">  <span class="toc-num">9</span>  <span class="toc-text"><span class="toc-main">Kan Transfüzyonu, Masif Transfüzyon ve Koagülasyon</span></span>  <span class="toc-count">9</span></button><button type="button" class="toc-card" data-topic="kvs-sok-aritmi-kpr" onclick="selectTopic('kvs-sok-aritmi-kpr')">  <span class="toc-num">10</span>  <span class="toc-text"><span class="toc-main">Kardiyovasküler Sistem, Şok, Aritmiler, KPB ve Resüsitasyon</span><span class="toc-sub">KPR / ERC</span></span>  <span class="toc-count">15</span></button><button type="button" class="toc-card" data-topic="sepsis-asitbaz-endokrin-rrt-nutrisyon" onclick="selectTopic('sepsis-asitbaz-endokrin-rrt-nutrisyon')">  <span class="toc-num">11</span>  <span class="toc-text"><span class="toc-main">Sepsis, Asit-Baz, Endokrin, Renal (RRT) ve Yoğun Bakım Nütrisyonu</span></span>  <span class="toc-count">23</span></button><button type="button" class="toc-card" data-topic="noroanestezi-beyin-olumu" onclick="selectTopic('noroanestezi-beyin-olumu')">  <span class="toc-num">12</span>  <span class="toc-text"><span class="toc-main">Nöroanestezi ve Beyin Ölümü</span></span>  <span class="toc-count">8</span></button><button type="button" class="toc-card" data-topic="obstetrik-pediatrik" onclick="selectTopic('obstetrik-pediatrik')">  <span class="toc-num">13</span>  <span class="toc-text"><span class="toc-main">Obstetrik ve Pediatrik Anestezi</span></span>  <span class="toc-count">10</span></button><button type="button" class="toc-card" data-topic="ozel-cerrahiler" onclick="selectTopic('ozel-cerrahiler')">  <span class="toc-num">14</span>  <span class="toc-text"><span class="toc-main">Özel Cerrahilerde Anestezi</span><span class="toc-sub">Laparoskopi, Obezite, Nakil, HIPEC, Travma, Göz, Üroloji</span></span>  <span class="toc-count">27</span></button>
     </div>
   </nav>
 
@@ -4509,7 +4518,7 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
   let answersCollapsed = false;
 
   const searchInput = document.getElementById('searchInput');
-  const topicSelect = document.getElementById('topicSelect');
+  const showAllBtn = document.getElementById('showAllBtn');
   const matchInfo = document.getElementById('matchInfo');
   const tocBox = document.getElementById('tocBox');
   const toggleAllBtn = document.getElementById('toggleAllBtn');
@@ -4537,20 +4546,21 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
       sec.classList.toggle('hidden', secVisible === 0);
     });
 
-    tocBox.classList.toggle('hidden', activeTopic !== 'all' || q.length > 0);
+    document.querySelectorAll('.toc-card').forEach(card => {
+      card.classList.toggle('active', card.dataset.topic === activeTopic);
+    });
+    showAllBtn.classList.toggle('sim-btn', activeTopic === 'all');
     matchInfo.textContent = visibleCount + '/253';
   }
 
   function selectTopic(topicId) {
     activeTopic = topicId;
-    topicSelect.value = topicId;
     applyFilters();
+    if (topicId !== 'all') {
+      const sec = document.getElementById(topicId);
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
-
-  topicSelect.addEventListener('change', (e) => {
-    selectTopic(e.target.value);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
 
   searchInput.addEventListener('input', applyFilters);
 
