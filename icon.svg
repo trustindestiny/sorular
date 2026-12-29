@@ -24,9 +24,9 @@
   <!-- ECG / Monitor Pulse Wave (bright clinical amber/gold) -->
   <path d="M 64 316 L 146 316 L 176 266 L 208 368 L 248 228 L 284 352 L 314 294 L 344 316 L 448 316"
         fill="none" stroke="url(#ringGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Monogram / Label -->
-  <text x="256" y="426" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif"
-        font-size="60" font-weight="800" letter-spacing="6">A&amp;R</text>
-  <text x="256" y="460" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif"
-        font-size="22" font-weight="600" letter-spacing="4">SORU BANKASI</text>
+  <!-- Brand Label -->
+  <text x="256" y="422" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif"
+        font-size="54" font-weight="800" letter-spacing="6">KARATAS</text>
+  <text x="256" y="458" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif"
+        font-size="21" font-weight="600" letter-spacing="4">ANESTEZİ &amp; REANİMASYON</text>
 </svg>
