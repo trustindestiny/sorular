@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anestezi-sorular-v5';
+const CACHE_NAME = 'anestezi-sorular-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',
