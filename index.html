@@ -1016,6 +1016,9 @@
     border-radius: 4px;
     margin-right: 5px;
   }
+  .ex-badge.unassigned {
+    background: #64748b;
+  }
   @media (max-width: 1100px) {
     .jury-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
@@ -5380,19 +5383,28 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
     document.getElementById('anSubByTopic').classList.toggle('hidden', sub !== 'byTopic');
   }
 
+  const UNASSIGNED_LABEL = 'Hoca Belirtilmemiş';
+
+  function getItemExaminer(item) {
+    return item.examiner || UNASSIGNED_LABEL;
+  }
+
   function getExaminerStats() {
     const map = {};
     simData.forEach(item => {
-      if (!item.examiner) return;
-      if (!map[item.examiner]) {
-        map[item.examiner] = { name: item.examiner, total: 0, topics: {}, items: [] };
+      const name = getItemExaminer(item);
+      if (!map[name]) {
+        map[name] = { name, total: 0, topics: {}, items: [], isUnassigned: !item.examiner };
       }
-      const ex = map[item.examiner];
+      const ex = map[name];
       ex.total++;
       ex.topics[item.topicId] = (ex.topics[item.topicId] || 0) + 1;
       ex.items.push(item);
     });
-    return Object.values(map).sort((a, b) => b.total - a.total);
+    return Object.values(map).sort((a, b) => {
+      if (a.isUnassigned !== b.isUnassigned) return a.isUnassigned ? 1 : -1;
+      return b.total - a.total;
+    });
   }
 
   const topicTitleMap = {};
@@ -5405,14 +5417,15 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
 
   function initAnalytics() {
     const examiners = getExaminerStats();
-    const attributedCount = examiners.reduce((s, e) => s + e.total, 0);
+    const namedExaminers = examiners.filter(e => !e.isUnassigned);
+    const attributedCount = namedExaminers.reduce((s, e) => s + e.total, 0);
     const unattributedCount = simData.length - attributedCount;
 
     document.getElementById('anKpiRow').innerHTML = `
       <div class="an-kpi"><div class="k-val">${simData.length}</div><div class="k-lbl">Toplam Soru (14 Konu)</div></div>
-      <div class="an-kpi"><div class="k-val">${examiners.length}</div><div class="k-lbl">Kayıtlı Sınav Hocası</div></div>
+      <div class="an-kpi"><div class="k-val">${namedExaminers.length}</div><div class="k-lbl">Kayıtlı Sınav Hocası</div></div>
       <div class="an-kpi"><div class="k-val">${attributedCount}</div><div class="k-lbl">Hocası Belirli Soru (%${Math.round(attributedCount * 100 / simData.length)})</div></div>
-      <div class="an-kpi"><div class="k-val">${unattributedCount}</div><div class="k-lbl">Hoca Belirtilmemiş Soru</div></div>
+      <div class="an-kpi"><div class="k-val">${unattributedCount}</div><div class="k-lbl">Hoca Belirtilmemiş (%${Math.round(unattributedCount * 100 / simData.length)})</div></div>
     `;
 
     // 1. Build Jury Picker Grid
@@ -5472,7 +5485,7 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
           return `<button type="button" class="ex-chip" onclick="jumpToExaminerInJury('${name.replace(/'/g, "\\'")}')">${name} <span>(${cnt} • %${pct})</span></button>`;
         }).join('');
       const mutedChip = unknownCnt > 0
-        ? `<span class="ex-chip muted">Belirtilmemiş (${unknownCnt})</span>`
+        ? `<button type="button" class="ex-chip muted" style="cursor:pointer;" onclick="jumpToExaminerInJury('${UNASSIGNED_LABEL}')">${UNASSIGNED_LABEL} <span>(${unknownCnt} • %${Math.round((unknownCnt / items.length) * 100)})</span></button>`
         : '';
       return `<div class="an-card">
         <div class="an-card-head">
@@ -5530,7 +5543,7 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
     }
 
     const examiners = getExaminerStats().filter(e => selectedJury.has(e.name));
-    const juryItems = simData.filter(item => selectedJury.has(item.examiner));
+    const juryItems = simData.filter(item => selectedJury.has(getItemExaminer(item)));
     window._lastJuryItems = juryItems;
 
     // Equal weight per selected examiner: P(topic) = mean over selected examiners of (ex_topic_count / ex_total)
@@ -5577,13 +5590,15 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
     document.getElementById('juryQuestionsTitle').textContent =
       `Seçili Jürinin Sorduğu Sorular (${sortedItems.length} Soru — Olasılık Sırasıyla)`;
 
-    document.getElementById('juryQuestionsList').innerHTML = sortedItems.map(it => `
-      <div class="jury-q-item">
-        <div class="qa-meta"><span class="ex-badge">${it.examiner}</span>${it.topicTitle} • ${it.meta}</div>
+    document.getElementById('juryQuestionsList').innerHTML = sortedItems.map(it => {
+      const exLbl = getItemExaminer(it);
+      const badgeCls = it.examiner ? 'ex-badge' : 'ex-badge unassigned';
+      return `<div class="jury-q-item">
+        <div class="qa-meta"><span class="${badgeCls}">${exLbl}</span>${it.topicTitle} • ${it.meta}</div>
         <div class="question" onclick="toggleOne(this)" title="Yanıtı göster / gizle"><span class="q-highlight">${it.qText}</span></div>
         <div class="ai-answer collapsed">${it.ansHtml}</div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
 
     simBtn.textContent = `Bu Jüriyle Simülasyon (${juryItems.length})`;
     simBtn.classList.remove('hidden');
