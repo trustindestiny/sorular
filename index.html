@@ -767,7 +767,6 @@
     </div>
     <div class="doc-header-actions">
       <button class="action-btn sim-btn" onclick="openSimulation()">Simülasyon</button>
-      <button class="action-btn" id="toggleAllBtn" onclick="toggleAllAnswers()">Sınav Modu</button>
       <button class="action-btn" onclick="window.print()">PDF</button>
     </div>
   </header>
@@ -781,6 +780,7 @@
         <button type="button" class="scope-btn" data-scope="answer" onclick="setSearchScope('answer')">Yanıt</button>
       </div>
       <button type="button" class="action-btn sim-btn" id="showAllBtn" onclick="selectTopic('all')">Tümünü Göster</button>
+      <button type="button" class="action-btn" id="toggleAllBtn" onclick="toggleAllAnswers()">Sınav Modu / Cevapları Gizle</button>
       <span class="match-info" id="matchInfo">253/253</span>
     </div>
   </div>
@@ -4630,7 +4630,7 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
       if (el.id === 'simCurrentAnswer') return;
       el.classList.toggle('collapsed', answersCollapsed);
     });
-    toggleAllBtn.textContent = answersCollapsed ? 'Yanıtları Göster' : 'Sınav Modu';
+    toggleAllBtn.textContent = answersCollapsed ? 'Cevapları Göster' : 'Sınav Modu / Cevapları Gizle';
   }
 
   // ===================== SIMULATION ENGINE =====================
