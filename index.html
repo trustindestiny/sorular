@@ -981,8 +981,29 @@
     font-variant-numeric: tabular-nums;
   }
   .prob-who {
-    font-size: 7.5pt;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 7.4pt;
     color: #475569;
+  }
+  .prob-who-pill {
+    display: inline-flex;
+    align-items: center;
+    background: #e8f0fb;
+    color: #1f3864;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-weight: 600;
+    font-size: 7.3pt;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .prob-who-pill.unassigned {
+    background: #f1f5f9;
+    color: #64748b;
+    border-color: #dce2ea;
   }
   .an-cards-grid {
     display: grid;
@@ -1103,8 +1124,20 @@
   @media (max-width: 720px) {
     .sim-topic-grid, .an-cards-grid { grid-template-columns: minmax(0, 1fr); }
     .rep-summary, .an-kpi-row, .jury-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .prob-row { grid-template-columns: minmax(0, 1fr) 70px; }
-    .prob-bar-bg, .prob-who { grid-column: 1 / -1; }
+    .prob-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+    }
+    .prob-row:last-child { border-bottom: 1px solid #e2e8f0; margin-bottom: 0; }
+    .prob-title { grid-column: 1; grid-row: 1; }
+    .prob-pct { grid-column: 2; grid-row: 1; align-self: start; font-size: 9pt; }
+    .prob-who { grid-column: 1 / -1; grid-row: 2; }
+    .prob-bar-bg { grid-column: 1 / -1; grid-row: 3; height: 7px; }
   }
   @media (max-width: 560px) {
     .jury-grid { grid-template-columns: minmax(0, 1fr); }
@@ -3534,7 +3567,7 @@
 <li><strong>Tek Taraflı Ağır Kontüzyon:</strong> Sağlam akciğer <strong>alta</strong> ("good lung down" — gaz değişimi için) veya kanama varsa hasta akciğer <strong>alta</strong> (kontaminasyonu önlemek için). Refrakter hipoksemide <strong>VV-EKMO</strong> (kanama riskine göre heparinsiz/düşük heparin).</li>
 </ul>
 <div class="ai-sources"><strong>Kaynaklar:</strong> EAST Blunt Chest Trauma Guidelines; Marino&#x27;s The ICU Book; Miller&#x27;s Anesthesia 9. baskı; ATLS 10. baskı</div>
-<details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(15)</span></summary><div class="ai-abbr-body"><strong>VILI:</strong> Ventilatör İlişkili Akciğer Hasarı (Ventilator-Induced Lung Injury) • <strong>BPF:</strong> Bronkoplevral Fistül • <strong>PPV:</strong> Nabız Basıncı Varyasyonu (Pulse Pressure Variation) • <strong>NİV:</strong> Non-İnvaziv Mekanik Ventilasyon • <strong>HFNO:</strong> Yüksek Akımlı Nazal Oksijen (High-Flow Nasal Oxygen) • <strong>ESP:</strong> Erektör Spina Plan Bloğu • <strong>CPAP:</strong> Sürekli Pozitif Havayolu Basıncı • <strong>ARDS:</strong> Akut Respiratuar Distres Sendromu • <strong>IBW:</strong> İdeal Vücut Ağırlığı (Ideal Body Weight) • <strong>Pplat:</strong> Plato Basıncı • <strong>PEEP:</strong> Ekspiryum Sonu Pozitif Basınç (Positive End-Expiratory Pressure) • <strong>KİBAS:</strong> Kafa İçi Basınç Artışı Sendromu • <strong>TBH:</strong> Travmatik Beyin Hasarı • <strong>ILV:</strong> Bağımsız Akciğer Ventilasyonu (Independent Lung Ventilation) • <strong>VV-EKMO:</strong> Venövenöz Ekstrakorporeal Membran Oksijenasyonu</div></details></div></div><div class="qa-block" data-qnum="156" data-examiner="Hüseyin Öz">  <div class="qa-meta">Önceki dönemler • Sümeyye • Hoca: Hüseyin Öz</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">156. Toraks travmaları</span>  </div>  <div class="ai-answer"><ul>
+<details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(15)</span></summary><div class="ai-abbr-body"><strong>VILI:</strong> Ventilatör İlişkili Akciğer Hasarı (Ventilator-Induced Lung Injury) • <strong>BPF:</strong> Bronkoplevral Fistül • <strong>PPV:</strong> Nabız Basıncı Varyasyonu (Pulse Pressure Variation) • <strong>HFNO:</strong> Yüksek Akımlı Nazal Oksijen (High-Flow Nasal Oxygen) • <strong>ESP:</strong> Erektör Spina Plan Bloğu • <strong>CPAP:</strong> Sürekli Pozitif Havayolu Basıncı • <strong>NIV:</strong> Non-İnvaziv Mekanik Ventilasyon • <strong>ARDS:</strong> Akut Respiratuar Distres Sendromu • <strong>IBW:</strong> İdeal Vücut Ağırlığı (Ideal Body Weight) • <strong>Pplat:</strong> Plato Basıncı • <strong>PEEP:</strong> Ekspiryum Sonu Pozitif Basınç (Positive End-Expiratory Pressure) • <strong>KİBAS:</strong> Kafa İçi Basınç Artışı Sendromu • <strong>TBH:</strong> Travmatik Beyin Hasarı • <strong>ILV:</strong> Bağımsız Akciğer Ventilasyonu (Independent Lung Ventilation) • <strong>VV-EKMO:</strong> Venövenöz Ekstrakorporeal Membran Oksijenasyonu</div></details></div></div><div class="qa-block" data-qnum="156" data-examiner="Hüseyin Öz">  <div class="qa-meta">Önceki dönemler • Sümeyye • Hoca: Hüseyin Öz</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">156. Toraks travmaları</span>  </div>  <div class="ai-answer"><ul>
 <li><strong>Epidemiyoloji ve sınıflama:</strong> Travmaya bağlı ölümlerin ~%25'inden doğrudan sorumludur. <strong>Künt</strong> (trafik kazası, düşme — en sık) ve <strong>penetran</strong> (delici-kesici alet, ateşli silah) olarak ayrılır. Çoğu (%80–85) yalnızca hava yolu yönetimi ve tüp torakostomi ile tedavi edilebilir.</li>
 <li><strong>Birincil bakıda hemen saptanması gereken 6 ölümcül durum ('Deadly Dozen — ilk 6'):</strong></li>
 </ul>
@@ -5904,7 +5937,7 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
         }
         topicScore[tid].weight += (cnt / ex.total);
         topicScore[tid].rawCount += cnt;
-        topicScore[tid].byEx.push(`${ex.name} (${cnt})`);
+        topicScore[tid].byEx.push({ name: ex.name, cnt, isUnassigned: ex.name === UNASSIGNED_LABEL });
       });
     });
 
@@ -5918,14 +5951,18 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
     document.getElementById('juryProbTitle').textContent =
       `Soru Gelme İhtimali En Yüksek Konular (${examiners.length} Hoca • ${juryItems.length} Geçmiş Soru)`;
 
-    document.getElementById('juryProbList').innerHTML = rankedTopics.map(t => `
+    document.getElementById('juryProbList').innerHTML = rankedTopics.map(t => {
+      const pills = t.byEx.map(e =>
+        `<span class="prob-who-pill${e.isUnassigned ? ' unassigned' : ''}">${e.name} (${e.cnt})</span>`
+      ).join('');
+      return `
       <div class="prob-row">
-        <div><strong>${t.title}</strong> <span style="color:#64748b;font-size:7.6pt;">(${t.rawCount} soru)</span></div>
+        <div class="prob-title"><strong>${t.title}</strong> <span style="color:#64748b;font-size:7.6pt;">(${t.rawCount} soru)</span></div>
         <div class="prob-bar-bg"><div class="prob-bar-fill" style="width:${Math.max(4, Math.round((t.prob / maxProb) * 100))}%"></div></div>
         <div class="prob-pct">%${t.prob}</div>
-        <div class="prob-who">${t.byEx.join(', ')}</div>
-      </div>
-    `).join('');
+        <div class="prob-who">${pills}</div>
+      </div>`;
+    }).join('');
 
     // Order questions by topic probability descending, then question number
     const topicRankIdx = {};
