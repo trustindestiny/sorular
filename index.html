@@ -452,6 +452,110 @@
     color: #0f172a;
     font-weight: 600;
   }
+  /* Integrated Reference Guide Tables */
+  .ref-guide {
+    margin: 8px 0 6px 0;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .ref-guide-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 7px 10px;
+    background: #eef2f7;
+    color: #1f3864;
+    font-weight: 700;
+    font-size: 8.3pt;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    user-select: none;
+  }
+  .ref-guide-summary::-webkit-details-marker { display: none; }
+  .ref-guide-summary::before {
+    content: "▸";
+    font-size: 9pt;
+    color: #1f3864;
+    transition: transform 0.15s ease;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .ref-guide[open] .ref-guide-summary::before { transform: rotate(90deg); }
+  .ref-guide-summary:hover { background: #e2e9f3; }
+  .ref-guide-body {
+    padding: 10px 11px;
+    font-size: 8.1pt;
+    line-height: 1.42;
+    color: #1e293b;
+  }
+  .ref-h4 {
+    margin: 10px 0 5px 0;
+    font-size: 8.7pt;
+    font-weight: 700;
+    color: #1f3864;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 2px;
+  }
+  .ref-note {
+    margin: 4px 0 6px 0;
+    font-size: 7.9pt;
+    color: #334155;
+  }
+  .ref-warn {
+    margin: 5px 0 6px 0;
+    padding: 5px 8px;
+    background: #fef9c3;
+    border-left: 3px solid #ca8a04;
+    border-radius: 3px;
+    font-size: 7.9pt;
+    color: #713f12;
+  }
+  .ref-list {
+    margin: 5px 0 6px 0;
+    padding-left: 16px;
+    font-size: 7.9pt;
+  }
+  .ref-list li { margin: 2px 0; }
+  .ref-src {
+    margin: 8px 0 0 0;
+    padding-top: 5px;
+    border-top: 1px dashed #cbd5e1;
+    font-size: 7.5pt;
+    font-style: italic;
+    color: #475569;
+  }
+  .ref-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 4px 0 6px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+  }
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.7pt;
+    min-width: 440px;
+  }
+  .ref-table th {
+    background: #f1f5f9;
+    color: #1f3864;
+    font-weight: 700;
+    text-align: left;
+    padding: 5px 7px;
+    border-bottom: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+  .ref-table td {
+    padding: 4.5px 7px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  .ref-table tbody tr:last-child td { border-bottom: none; }
+  .ref-table tbody tr:nth-child(even) { background: #f8fafc; }
   .hidden {
     display: none !important;
   }
@@ -2301,6 +2405,123 @@
 <li><strong>Trombolitikler (tPA, streptokinaz):</strong> Nöroaksiyel blok <strong>kontrendike</strong> (en az <strong>48 saat</strong> + normal fibrinojen/koagülasyon).</li>
 <li><strong>Trombosit eşiği:</strong> Genel erişkin <strong>≥70.000–75.000/µL</strong> güvenli (gebede SOAP 2021 ≥70.000/µL; 50–70.000 arası bireysel risk-fayda).</li>
 </ul>
+<details class="ref-guide">
+  <summary class="ref-guide-summary">Antikoagülanlar ve Rejyonal Anestezi — Hızlı Başvuru Tabloları (ESAIC/ESRA 2022 &amp; ASRA 2025)</summary>
+  <div class="ref-guide-body">
+    <p class="ref-note"><strong>Kullanım notu:</strong> Süreler son dozdan iğne girişine kadardır ve <strong>santral bloklar ile derin periferik bloklar</strong> için geçerlidir. Kateter çekilmesinde de aynı süre beklenir. Kurum protokolünün ve hasta bazında yarar-risk değerlendirmesinin yerine geçmez.</p>
+
+    <h4 class="ref-h4">1. Sınıf, Mekanizma ve Endikasyonlar</h4>
+    <div class="ref-table-wrap">
+      <table class="ref-table">
+        <thead><tr><th>İlaç</th><th>Sınıf</th><th>Etki mekanizması</th><th>Başlıca endikasyonlar</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Standart heparin (UFH)</strong></td><td>Heparin</td><td>Antitrombini güçlendirir; IIa ve Xa inhibisyonu</td><td>VTE profilaksisi ve tedavisi, AKS, KPB, diyaliz</td></tr>
+          <tr><td><strong>Enoksaparin, dalteparin, nadroparin, tinzaparin</strong></td><td>DMAH</td><td>Antitrombin aracılığıyla ağırlıklı Xa inhibisyonu</td><td>VTE profilaksisi ve tedavisi, AKS, köprüleme</td></tr>
+          <tr><td><strong>Fondaparinuks</strong></td><td>Sentetik pentasakkarit</td><td>Antitrombin aracılı seçici Xa inhibisyonu</td><td>VTE profilaksisi ve tedavisi, AKS</td></tr>
+          <tr><td><strong>Varfarin, asenokumarol</strong></td><td>K vitamini antagonisti</td><td>II, VII, IX, X sentezini azaltır</td><td>Mekanik kapak, AF, VTE</td></tr>
+          <tr><td><strong>Rivaroksaban, apiksaban, edoksaban</strong></td><td>DOAK, direkt Xa inhibitörü</td><td>Faktör Xa’yı doğrudan inhibe eder</td><td>Non-valvüler AF, VTE tedavisi; rivaroksaban ve apiksaban ortopedik profilakside de</td></tr>
+          <tr><td><strong>Dabigatran</strong></td><td>DOAK, direkt trombin inhibitörü</td><td>Trombini (IIa) doğrudan inhibe eder</td><td>Non-valvüler AF, VTE tedavisi ve profilaksisi</td></tr>
+          <tr><td><strong>Argatroban, bivalirudin</strong></td><td>Parenteral direkt trombin inhibitörü</td><td>Trombini doğrudan inhibe eder</td><td>HIT (argatroban), PKG (bivalirudin)</td></tr>
+          <tr><td><strong>Aspirin</strong></td><td>Antiagregan</td><td>COX-1’i geri dönüşümsüz inhibe eder</td><td>Koroner, serebral ve periferik arter hastalığı</td></tr>
+          <tr><td><strong>Klopidogrel, prasugrel</strong></td><td>Tienopiridin</td><td>P2Y12’yi geri dönüşümsüz bloke eder</td><td>AKS, koroner stent; klopidogrel ayrıca inme ve periferik arter hastalığı</td></tr>
+          <tr><td><strong>Tikagrelor</strong></td><td>P2Y12 inhibitörü</td><td>Geri dönüşümlü P2Y12 blokajı</td><td>AKS, koroner stent</td></tr>
+          <tr><td><strong>Alteplaz, tenekteplaz</strong></td><td>Trombolitik</td><td>Plazminojeni plazmine çevirir</td><td>İnme, masif PE, STEMI</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="ref-h4">2. DOAK Doz Ayrımı</h4>
+    <div class="ref-table-wrap">
+      <table class="ref-table">
+        <thead><tr><th>İlaç</th><th>Düşük doz (profilaksi)</th><th>Yüksek doz (AF veya VTE tedavisi)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Rivaroksaban</strong></td><td>10 mg/gün</td><td>15–20 mg/gün, VTE başlangıcında 2×15 mg</td></tr>
+          <tr><td><strong>Apiksaban</strong></td><td>2×2,5 mg (ortopedi, uzamış VTE profilaksisi)</td><td>2×5 mg; VTE başlangıcında 2×10 mg</td></tr>
+          <tr><td><strong>Edoksaban</strong></td><td>ESAIC tablosunda tanımlı değil</td><td>30–60 mg/gün</td></tr>
+          <tr><td><strong>Dabigatran</strong></td><td>150–220 mg/gün</td><td>2×110–150 mg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ref-warn"><strong>Dikkat:</strong> AF’de doz azaltılarak verilen apiksaban 2×2,5 mg, ASRA’ya göre <strong>yüksek doz</strong> sayılır.</p>
+
+    <h4 class="ref-h4">3. Blok Öncesi Bekleme Süreleri</h4>
+    <div class="ref-table-wrap">
+      <table class="ref-table">
+        <thead><tr><th>İlaç ve doz</th><th>ESAIC/ESRA 2022</th><th>ASRA 2025</th></tr></thead>
+        <tbody>
+          <tr><td><strong>UFH SC düşük doz</strong></td><td>4 saat</td><td>4–6 saat veya normal koagülasyon</td></tr>
+          <tr><td><strong>UFH IV</strong></td><td>6 saat ve normal aPTT/ACT/anti-Xa</td><td>4–6 saat ve normal koagülasyon</td></tr>
+          <tr><td><strong>UFH SC yüksek doz</strong></td><td>12 saat ve normal test</td><td>7.500–10.000 U 2×/gün (≤20.000 U/gün): 12 saat ve normal test; daha yüksek doz: 24 saat ve normal test</td></tr>
+          <tr><td><strong>DMAH profilaktik</strong></td><td>12 saat (KrKl &lt;30: 24 saat)</td><td>12 saat</td></tr>
+          <tr><td><strong>DMAH tedavi dozu</strong></td><td>24 saat (KrKl &lt;30: 48 saat)</td><td>24 saat; &gt;75 yaş veya KrKl ≤30 ise anti-Xa düşünülmeli</td></tr>
+          <tr><td><strong>Fondaparinuks 2,5 mg</strong></td><td>36 saat (KrKl &lt;50: 72 saat)</td><td>36 saat, yaşlıda 42 saat; KrKl 30–50: en az 58 saat; &lt;30: blok önerilmez</td></tr>
+          <tr><td><strong>Fondaparinuks yüksek doz</strong></td><td>Önerilmez; zorunluysa yaklaşık 4 gün ve anti-Xa normal</td><td>5–10 mg: 70 saat, yaşlıda 105 saat</td></tr>
+          <tr><td><strong>Varfarin</strong></td><td>Yaklaşık 5 gün ve normal INR</td><td>5 gün ve normal INR</td></tr>
+          <tr><td><strong>Asenokumarol</strong></td><td>3 gün ve normal INR</td><td>Bu özette doğrulanmadı</td></tr>
+          <tr><td><strong>Rivaroksaban düşük doz</strong></td><td>24 saat (KrKl &lt;30: 30 saat)</td><td>24 saat (KrKl &lt;30: 30 saat)</td></tr>
+          <tr><td><strong>Apiksaban düşük doz</strong></td><td>36 saat</td><td>36 saat</td></tr>
+          <tr><td><strong>Edoksaban düşük doz</strong></td><td>24 saat (KrKl &lt;30: 30 saat)</td><td>Onaylı düşük doz tanımlamıyor</td></tr>
+          <tr><td><strong>Rivaroksaban, apiksaban, edoksaban yüksek doz</strong></td><td>72 saat (KrKl &lt;30: ilaç düzeyi)</td><td>72 saat veya düzey &lt;30 ng/mL</td></tr>
+          <tr><td><strong>Dabigatran düşük doz</strong></td><td>48 saat</td><td>48 saat</td></tr>
+          <tr><td><strong>Dabigatran yüksek doz</strong></td><td>72 saat (KrKl &lt;50: düzey veya trombin zamanı)</td><td>KrKl ≥50: 72 saat; 30–49: 120 saat; &lt;30: yalnız düzey &lt;30 ng/mL ise</td></tr>
+          <tr><td><strong>Aspirin düşük doz</strong></td><td>Kesmek gerekmez; tek doz spinal tercih edilir</td><td>Kesmek gerekmez</td></tr>
+          <tr><td><strong>Aspirin yüksek doz (ESAIC: ≥200 mg)</strong></td><td>3–7 gün</td><td>Tek başına kesmek gerekmez</td></tr>
+          <tr><td><strong>NSAİİ (tek başına)</strong></td><td>Bu kılavuzda incelenmedi</td><td>Kesmek gerekmez</td></tr>
+          <tr><td><strong>Klopidogrel</strong></td><td>5–7 gün</td><td>5–7 gün</td></tr>
+          <tr><td><strong>Prasugrel</strong></td><td>7 gün</td><td>7–10 gün</td></tr>
+          <tr><td><strong>Tikagrelor</strong></td><td>5 gün</td><td>5 gün</td></tr>
+          <tr><td><strong>Silostazol</strong></td><td>İncelenmedi</td><td>2 gün</td></tr>
+          <tr><td><strong>Argatroban, bivalirudin</strong></td><td>Kateter çekimi: argatroban kesildikten 4 saat sonra</td><td>Santral blok önerilmez</td></tr>
+          <tr><td><strong>Trombolitik</strong></td><td>İncelenen süreler arasında yok</td><td>En az 48 saat ve fibrinojen dahil normal testler</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ref-note">Kombine antitrombotik kullanımında en uzun süre esas alınır. Düşük doz aspirine eklenen antikoagülan için o antikoagülanın süresi uygulanır.</p>
+
+    <h4 class="ref-h4">4. İşlem Sonrası Doz ve Kateter</h4>
+    <div class="ref-table-wrap">
+      <table class="ref-table">
+        <thead><tr><th>İlaç</th><th>İşlem veya kateter çekimi sonrası</th></tr></thead>
+        <tbody>
+          <tr><td><strong>DMAH profilaktik (ASRA)</strong></td><td>İlk postoperatif doz girişten en az 12 saat sonra; kateter çekildikten en az 4 saat sonra. Günde 2 doz rejiminde ertesi gün, kateter çekildikten sonra başlanır</td></tr>
+          <tr><td><strong>DMAH profilaktik, kateter varken (ASRA)</strong></td><td>Günde tek doz: son dozdan en az 12 saat sonra çekilir</td></tr>
+          <tr><td><strong>DMAH tedavi dozu (ASRA)</strong></td><td>Girişten en az 24 saat ve kateter çekildikten en az 4 saat sonra (geç olan); yüksek kanama riskli cerrahide 48–72 saat</td></tr>
+          <tr><td><strong>DOAK düşük doz</strong></td><td>ASRA: en az 6 saat sonra; ESAIC: yaklaşık 6 saat</td></tr>
+          <tr><td><strong>DOAK yüksek doz</strong></td><td>Yaklaşık 24 saat sonra</td></tr>
+          <tr><td><strong>Klopidogrel 75 mg (ESAIC)</strong></td><td>Hemen verilebilir; 300 mg yükleme 2 gün sonra</td></tr>
+          <tr><td><strong>Prasugrel, tikagrelor (ESAIC)</strong></td><td>24 saat sonra</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="ref-list">
+      <li>Nöraksiyal kateter varken DOAK, tedavi dozu DMAH veya UFH, K vitamini antagonisti ve P2Y12 inhibitörü verilmez.</li>
+      <li>Varfarin alan hastada kateter INR &lt;1,5 iken çekilir ve nörolojik takip en az 48 saat sürer (ASRA).</li>
+      <li>Kanlı girişimde sonraki doz ertelenir; DMAH için ASRA 24 saat önerir.</li>
+      <li>DMAH 4 günden uzun kullanıldıysa blok öncesi trombosit sayısı bakılır (HIT).</li>
+    </ul>
+
+    <h4 class="ref-h4">5. Derin ve Yüzeyel Periferik Bloklar (ESAIC/ESRA)</h4>
+    <div class="ref-table-wrap">
+      <table class="ref-table">
+        <thead><tr><th>Derin: santral blok süreleri uygulanır</th><th>Yüzeyel: süreler zorunlu değil</th></tr></thead>
+        <tbody>
+          <tr><td>Stellat ganglion, derin servikal pleksus, servikal paravertebral</td><td>Yüzeyel servikal pleksus, oksipital</td></tr>
+          <tr><td>İnfraklaviküler</td><td>İnterskalen, supraklaviküler, aksiller, supraskapular, önkol blokları</td></tr>
+          <tr><td>Torakal paravertebral</td><td>ESP, serratus, interkostal, parasternal, interpektoral</td></tr>
+          <tr><td>Kuadratus lumborum, fasya transversalis</td><td>TAP, rektus kılıfı, ilioinguinal, iliohipogastrik</td></tr>
+          <tr><td>Lomber pleksus, lomber paravertebral, sakral pleksus</td><td>Femoral, adduktor kanal, fasya iliaka</td></tr>
+          <tr><td>PENG, proksimal siyatik</td><td>Subgluteal ve popliteal siyatik</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ref-note">ASRA da derin pleksus ve derin periferik bloklarda nöraksiyal kuralları uygular. Diğer bloklarda komprese edilebilirlik, damarlanma ve kanamanın sonucuna göre karar verilir. <strong>Ultrason kullanımı bekleme sürelerini kısaltmaz.</strong></p>
+
+    <h4 class="ref-h4">6. Hematom Takibi</h4>
+    <p class="ref-note">Yeni veya artan bel ağrısı, bacaklarda güçsüzlük ya da uyuşma, mesane veya barsak disfonksiyonu ve beklenenden uzun süren motor blok uyarıcıdır. <strong>Acil MR (tercihen)</strong> ve nöroşirürji değerlendirmesi gerekir. ESAIC/ESRA, endikasyon varsa dekompresyonun <strong>6 saat içinde</strong> yapılmasını önerir.</p>
+
+    <p class="ref-src"><strong>Tablo Kaynakları:</strong> Kietaibl ve ark. ESAIC/ESRA kılavuzu, Eur J Anaesthesiol 2022 (birincil metin); Kopp ve ark. ASRA 5. baskı, 2025.</p>
+  </div>
+</details>
 <div class="ai-sources"><strong>Kaynaklar:</strong> ESAIC/ESRA Joint Guidelines on Regional Anaesthesia in Patients on Antithrombotic Drugs (Eur J Anaesthesiol 2022); ASRA 5th Edition Consensus Practice Advisory (Kopp et al., Reg Anesth Pain Med 2025)</div>
 <details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(14)</span></summary><div class="ai-abbr-body"><strong>ESAIC:</strong> Avrupa Anesteziyoloji ve Yoğun Bakım Derneği • <strong>ESRA:</strong> Avrupa Rejyonal Anestezi Derneği • <strong>ASRA:</strong> Amerikan Rejyonal Anestezi ve Ağrı Tıbbı Derneği • <strong>QLB:</strong> Quadratus Lumborum Bloğu • <strong>TAP:</strong> Transversus Abdominis Plan Bloğu • <strong>ESP:</strong> Erektör Spina Plan Bloğu • <strong>UFH:</strong> Anfraksiyone Heparin • <strong>SC:</strong> Subkutan • <strong>IV:</strong> İntravenöz • <strong>DMAH:</strong> Düşük Molekül Ağırlıklı Heparin • <strong>CrCl:</strong> Kreatinin Klirensi • <strong>NSAİİ:</strong> Nonsteroid Antiinflamatuvar İlaç • <strong>INR:</strong> Uluslararası Normalize Oran (International Normalized Ratio) • <strong>DOAC:</strong> Direkt Oral Antikoagülan</div></details></div></div><div class="qa-block" data-qnum="71" data-examiner="Hacı Ahmet Alıcı">  <div class="qa-meta">Önceki dönemler • Ayşe • Hoca: Hacı Ahmet Alıcı</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">71. Saddle blok: hangi barisite, nasıl uygularsın?</span>  </div>  <div class="ai-answer"><ul>
 <li><strong>Saddle (eyer) blok nedir?</strong> Yalnızca <strong>sakral (ve alt lomber) sinir köklerinin (S2–S5, bazen S1'e kadar)</strong> — yani ata binerken eyere temas eden <strong>perine, anüs, dış genitalya ve uyluk iç-arka yüzünün</strong> — bloke edildiği, alt ekstremite motor bloğunun ve sempatik bloğun minimal olduğu <strong>selektif alçak spinal anestezi</strong> tekniğidir.</li>
@@ -2377,7 +2598,7 @@
 <li>Blok öncesi: <strong>7–10 gün</strong> kesilir. Kateter çekimi: İlaç altında çekilmez. Tekrar başlama: Hızlı etki başlangıcı nedeniyle kateter çekiminden <strong>6 saat</strong> sonra.</li>
 </ul>
 <div class="ai-sources"><strong>Kaynaklar:</strong> ESAIC/ESRA 2022 Regional Anaesthesia &amp; Antithrombotic Drugs Guidelines (Eur J Anaesthesiol); ASRA 5th Ed. Guidelines (Reg Anesth Pain Med 2025)</div>
-<details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(9)</span></summary><div class="ai-abbr-body"><strong>DMAH:</strong> Düşük Molekül Ağırlıklı Heparin • <strong>ESAIC:</strong> Avrupa Anesteziyoloji ve Yoğun Bakım Derneği • <strong>ESRA:</strong> Avrupa Rejyonal Anestezi Derneği • <strong>ASRA:</strong> Amerikan Rejyonal Anestezi ve Ağrı Tıbbı Derneği • <strong>UFH:</strong> Anfraksiyone Heparin • <strong>SC:</strong> Subkutan • <strong>IV:</strong> İntravenöz • <strong>CrCl:</strong> Kreatinin Klirensi • <strong>P2Y12:</strong> Trombosit P2Y12 ADP Reseptörü</div></details></div></div><div class="qa-block" data-qnum="76" data-examiner="Hacı Ahmet Alıcı">  <div class="qa-meta">2026 kış sözlüsü • İhsan • Hoca: Hacı Ahmet Alıcı</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">76. Vaka: sezaryen olan hasta 2. gün hafif baş ağrısıyla taburcu, 4. gün şiddetli baş ağrısıyla geldi</span>  </div>  <div class="ai-answer"><ul>
+<details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(9)</span></summary><div class="ai-abbr-body"><strong>ESAIC:</strong> Avrupa Anesteziyoloji ve Yoğun Bakım Derneği • <strong>ESRA:</strong> Avrupa Rejyonal Anestezi Derneği • <strong>ASRA:</strong> Amerikan Rejyonal Anestezi ve Ağrı Tıbbı Derneği • <strong>UFH:</strong> Anfraksiyone Heparin • <strong>SC:</strong> Subkutan • <strong>IV:</strong> İntravenöz • <strong>LMWH:</strong> Düşük Molekül Ağırlıklı Heparin • <strong>CrCl:</strong> Kreatinin Klirensi • <strong>P2Y12:</strong> Trombosit P2Y12 ADP Reseptörü</div></details></div></div><div class="qa-block" data-qnum="76" data-examiner="Hacı Ahmet Alıcı">  <div class="qa-meta">2026 kış sözlüsü • İhsan • Hoca: Hacı Ahmet Alıcı</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">76. Vaka: sezaryen olan hasta 2. gün hafif baş ağrısıyla taburcu, 4. gün şiddetli baş ağrısıyla geldi</span>  </div>  <div class="ai-answer"><ul>
 <li><strong>İlk yaklaşım (kırmızı bayrakları dışla!):</strong> Postpartum 4. günde şiddetli baş ağrısı ile başvuran sezaryen hastasında ilk akla <strong>postdural ponksiyon baş ağrısı (PDPH)</strong> gelse de, hayatı tehdit eden nedenler (preeklampsi, subdural hematom, CVST, menenjit, SAK) <strong>kesinlikle dışlanmalıdır</strong>.</li>
 <li><strong>Acil vital bulgular ve ABC:</strong> <strong>Kan basıncı</strong> (postpartum preeklampsi/eklampsi 4–6 haftaya kadar gelişebilir!), <strong>ateş</strong> (menenjit), nabız, SpO2, solunum sayısı ve <strong>GKS/bilinç durumu</strong> hemen değerlendirilir.</li>
 <li><strong>Odaklı anamnez:</strong></li>
@@ -4160,6 +4381,123 @@
 <li>Ağır AS + HT "çifte ardyük" (valvulo-arteriyel empedans) oluşturur. Preop <strong>beta-blokerler devam</strong> ettirilir; <strong>ACEi/ARB</strong>'ler indüksiyon hipotansiyon riski nedeniyle cerrahi sabahı genellikle kesilir (ESC 2022).</li>
 <li>İntraop/postop HT'de ani hipotansiyondan kaçınarak bazal KB'nin ±%10–20'si içinde kalacak şekilde kısa etkili, titre edilebilir ajanlar (<strong>nikardipin, klevidipin</strong>; taşikardi eşlik ediyorsa dikkatli <strong>esmolol/labetalol</strong>) tercih edilir.</li>
 </ul>
+<details class="ref-guide">
+  <summary class="ref-guide-summary">Antikoagülanlar ve Rejyonal Anestezi — Hızlı Başvuru Tabloları (ESAIC/ESRA 2022 &amp; ASRA 2025)</summary>
+  <div class="ref-guide-body">
+    <p class="ref-note"><strong>Kullanım notu:</strong> Süreler son dozdan iğne girişine kadardır ve <strong>santral bloklar ile derin periferik bloklar</strong> için geçerlidir. Kateter çekilmesinde de aynı süre beklenir. Kurum protokolünün ve hasta bazında yarar-risk değerlendirmesinin yerine geçmez.</p>
+
+    <h4 class="ref-h4">1. Sınıf, Mekanizma ve Endikasyonlar</h4>
+    <div class="ref-table-wrap">
+      <table class="ref-table">
+        <thead><tr><th>İlaç</th><th>Sınıf</th><th>Etki mekanizması</th><th>Başlıca endikasyonlar</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Standart heparin (UFH)</strong></td><td>Heparin</td><td>Antitrombini güçlendirir; IIa ve Xa inhibisyonu</td><td>VTE profilaksisi ve tedavisi, AKS, KPB, diyaliz</td></tr>
+          <tr><td><strong>Enoksaparin, dalteparin, nadroparin, tinzaparin</strong></td><td>DMAH</td><td>Antitrombin aracılığıyla ağırlıklı Xa inhibisyonu</td><td>VTE profilaksisi ve tedavisi, AKS, köprüleme</td></tr>
+          <tr><td><strong>Fondaparinuks</strong></td><td>Sentetik pentasakkarit</td><td>Antitrombin aracılı seçici Xa inhibisyonu</td><td>VTE profilaksisi ve tedavisi, AKS</td></tr>
+          <tr><td><strong>Varfarin, asenokumarol</strong></td><td>K vitamini antagonisti</td><td>II, VII, IX, X sentezini azaltır</td><td>Mekanik kapak, AF, VTE</td></tr>
+          <tr><td><strong>Rivaroksaban, apiksaban, edoksaban</strong></td><td>DOAK, direkt Xa inhibitörü</td><td>Faktör Xa’yı doğrudan inhibe eder</td><td>Non-valvüler AF, VTE tedavisi; rivaroksaban ve apiksaban ortopedik profilakside de</td></tr>
+          <tr><td><strong>Dabigatran</strong></td><td>DOAK, direkt trombin inhibitörü</td><td>Trombini (IIa) doğrudan inhibe eder</td><td>Non-valvüler AF, VTE tedavisi ve profilaksisi</td></tr>
+          <tr><td><strong>Argatroban, bivalirudin</strong></td><td>Parenteral direkt trombin inhibitörü</td><td>Trombini doğrudan inhibe eder</td><td>HIT (argatroban), PKG (bivalirudin)</td></tr>
+          <tr><td><strong>Aspirin</strong></td><td>Antiagregan</td><td>COX-1’i geri dönüşümsüz inhibe eder</td><td>Koroner, serebral ve periferik arter hastalığı</td></tr>
+          <tr><td><strong>Klopidogrel, prasugrel</strong></td><td>Tienopiridin</td><td>P2Y12’yi geri dönüşümsüz bloke eder</td><td>AKS, koroner stent; klopidogrel ayrıca inme ve periferik arter hastalığı</td></tr>
+          <tr><td><strong>Tikagrelor</strong></td><td>P2Y12 inhibitörü</td><td>Geri dönüşümlü P2Y12 blokajı</td><td>AKS, koroner stent</td></tr>
+          <tr><td><strong>Alteplaz, tenekteplaz</strong></td><td>Trombolitik</td><td>Plazminojeni plazmine çevirir</td><td>İnme, masif PE, STEMI</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="ref-h4">2. DOAK Doz Ayrımı</h4>
+    <div class="ref-table-wrap">
+      <table class="ref-table">
+        <thead><tr><th>İlaç</th><th>Düşük doz (profilaksi)</th><th>Yüksek doz (AF veya VTE tedavisi)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Rivaroksaban</strong></td><td>10 mg/gün</td><td>15–20 mg/gün, VTE başlangıcında 2×15 mg</td></tr>
+          <tr><td><strong>Apiksaban</strong></td><td>2×2,5 mg (ortopedi, uzamış VTE profilaksisi)</td><td>2×5 mg; VTE başlangıcında 2×10 mg</td></tr>
+          <tr><td><strong>Edoksaban</strong></td><td>ESAIC tablosunda tanımlı değil</td><td>30–60 mg/gün</td></tr>
+          <tr><td><strong>Dabigatran</strong></td><td>150–220 mg/gün</td><td>2×110–150 mg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ref-warn"><strong>Dikkat:</strong> AF’de doz azaltılarak verilen apiksaban 2×2,5 mg, ASRA’ya göre <strong>yüksek doz</strong> sayılır.</p>
+
+    <h4 class="ref-h4">3. Blok Öncesi Bekleme Süreleri</h4>
+    <div class="ref-table-wrap">
+      <table class="ref-table">
+        <thead><tr><th>İlaç ve doz</th><th>ESAIC/ESRA 2022</th><th>ASRA 2025</th></tr></thead>
+        <tbody>
+          <tr><td><strong>UFH SC düşük doz</strong></td><td>4 saat</td><td>4–6 saat veya normal koagülasyon</td></tr>
+          <tr><td><strong>UFH IV</strong></td><td>6 saat ve normal aPTT/ACT/anti-Xa</td><td>4–6 saat ve normal koagülasyon</td></tr>
+          <tr><td><strong>UFH SC yüksek doz</strong></td><td>12 saat ve normal test</td><td>7.500–10.000 U 2×/gün (≤20.000 U/gün): 12 saat ve normal test; daha yüksek doz: 24 saat ve normal test</td></tr>
+          <tr><td><strong>DMAH profilaktik</strong></td><td>12 saat (KrKl &lt;30: 24 saat)</td><td>12 saat</td></tr>
+          <tr><td><strong>DMAH tedavi dozu</strong></td><td>24 saat (KrKl &lt;30: 48 saat)</td><td>24 saat; &gt;75 yaş veya KrKl ≤30 ise anti-Xa düşünülmeli</td></tr>
+          <tr><td><strong>Fondaparinuks 2,5 mg</strong></td><td>36 saat (KrKl &lt;50: 72 saat)</td><td>36 saat, yaşlıda 42 saat; KrKl 30–50: en az 58 saat; &lt;30: blok önerilmez</td></tr>
+          <tr><td><strong>Fondaparinuks yüksek doz</strong></td><td>Önerilmez; zorunluysa yaklaşık 4 gün ve anti-Xa normal</td><td>5–10 mg: 70 saat, yaşlıda 105 saat</td></tr>
+          <tr><td><strong>Varfarin</strong></td><td>Yaklaşık 5 gün ve normal INR</td><td>5 gün ve normal INR</td></tr>
+          <tr><td><strong>Asenokumarol</strong></td><td>3 gün ve normal INR</td><td>Bu özette doğrulanmadı</td></tr>
+          <tr><td><strong>Rivaroksaban düşük doz</strong></td><td>24 saat (KrKl &lt;30: 30 saat)</td><td>24 saat (KrKl &lt;30: 30 saat)</td></tr>
+          <tr><td><strong>Apiksaban düşük doz</strong></td><td>36 saat</td><td>36 saat</td></tr>
+          <tr><td><strong>Edoksaban düşük doz</strong></td><td>24 saat (KrKl &lt;30: 30 saat)</td><td>Onaylı düşük doz tanımlamıyor</td></tr>
+          <tr><td><strong>Rivaroksaban, apiksaban, edoksaban yüksek doz</strong></td><td>72 saat (KrKl &lt;30: ilaç düzeyi)</td><td>72 saat veya düzey &lt;30 ng/mL</td></tr>
+          <tr><td><strong>Dabigatran düşük doz</strong></td><td>48 saat</td><td>48 saat</td></tr>
+          <tr><td><strong>Dabigatran yüksek doz</strong></td><td>72 saat (KrKl &lt;50: düzey veya trombin zamanı)</td><td>KrKl ≥50: 72 saat; 30–49: 120 saat; &lt;30: yalnız düzey &lt;30 ng/mL ise</td></tr>
+          <tr><td><strong>Aspirin düşük doz</strong></td><td>Kesmek gerekmez; tek doz spinal tercih edilir</td><td>Kesmek gerekmez</td></tr>
+          <tr><td><strong>Aspirin yüksek doz (ESAIC: ≥200 mg)</strong></td><td>3–7 gün</td><td>Tek başına kesmek gerekmez</td></tr>
+          <tr><td><strong>NSAİİ (tek başına)</strong></td><td>Bu kılavuzda incelenmedi</td><td>Kesmek gerekmez</td></tr>
+          <tr><td><strong>Klopidogrel</strong></td><td>5–7 gün</td><td>5–7 gün</td></tr>
+          <tr><td><strong>Prasugrel</strong></td><td>7 gün</td><td>7–10 gün</td></tr>
+          <tr><td><strong>Tikagrelor</strong></td><td>5 gün</td><td>5 gün</td></tr>
+          <tr><td><strong>Silostazol</strong></td><td>İncelenmedi</td><td>2 gün</td></tr>
+          <tr><td><strong>Argatroban, bivalirudin</strong></td><td>Kateter çekimi: argatroban kesildikten 4 saat sonra</td><td>Santral blok önerilmez</td></tr>
+          <tr><td><strong>Trombolitik</strong></td><td>İncelenen süreler arasında yok</td><td>En az 48 saat ve fibrinojen dahil normal testler</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ref-note">Kombine antitrombotik kullanımında en uzun süre esas alınır. Düşük doz aspirine eklenen antikoagülan için o antikoagülanın süresi uygulanır.</p>
+
+    <h4 class="ref-h4">4. İşlem Sonrası Doz ve Kateter</h4>
+    <div class="ref-table-wrap">
+      <table class="ref-table">
+        <thead><tr><th>İlaç</th><th>İşlem veya kateter çekimi sonrası</th></tr></thead>
+        <tbody>
+          <tr><td><strong>DMAH profilaktik (ASRA)</strong></td><td>İlk postoperatif doz girişten en az 12 saat sonra; kateter çekildikten en az 4 saat sonra. Günde 2 doz rejiminde ertesi gün, kateter çekildikten sonra başlanır</td></tr>
+          <tr><td><strong>DMAH profilaktik, kateter varken (ASRA)</strong></td><td>Günde tek doz: son dozdan en az 12 saat sonra çekilir</td></tr>
+          <tr><td><strong>DMAH tedavi dozu (ASRA)</strong></td><td>Girişten en az 24 saat ve kateter çekildikten en az 4 saat sonra (geç olan); yüksek kanama riskli cerrahide 48–72 saat</td></tr>
+          <tr><td><strong>DOAK düşük doz</strong></td><td>ASRA: en az 6 saat sonra; ESAIC: yaklaşık 6 saat</td></tr>
+          <tr><td><strong>DOAK yüksek doz</strong></td><td>Yaklaşık 24 saat sonra</td></tr>
+          <tr><td><strong>Klopidogrel 75 mg (ESAIC)</strong></td><td>Hemen verilebilir; 300 mg yükleme 2 gün sonra</td></tr>
+          <tr><td><strong>Prasugrel, tikagrelor (ESAIC)</strong></td><td>24 saat sonra</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="ref-list">
+      <li>Nöraksiyal kateter varken DOAK, tedavi dozu DMAH veya UFH, K vitamini antagonisti ve P2Y12 inhibitörü verilmez.</li>
+      <li>Varfarin alan hastada kateter INR &lt;1,5 iken çekilir ve nörolojik takip en az 48 saat sürer (ASRA).</li>
+      <li>Kanlı girişimde sonraki doz ertelenir; DMAH için ASRA 24 saat önerir.</li>
+      <li>DMAH 4 günden uzun kullanıldıysa blok öncesi trombosit sayısı bakılır (HIT).</li>
+    </ul>
+
+    <h4 class="ref-h4">5. Derin ve Yüzeyel Periferik Bloklar (ESAIC/ESRA)</h4>
+    <div class="ref-table-wrap">
+      <table class="ref-table">
+        <thead><tr><th>Derin: santral blok süreleri uygulanır</th><th>Yüzeyel: süreler zorunlu değil</th></tr></thead>
+        <tbody>
+          <tr><td>Stellat ganglion, derin servikal pleksus, servikal paravertebral</td><td>Yüzeyel servikal pleksus, oksipital</td></tr>
+          <tr><td>İnfraklaviküler</td><td>İnterskalen, supraklaviküler, aksiller, supraskapular, önkol blokları</td></tr>
+          <tr><td>Torakal paravertebral</td><td>ESP, serratus, interkostal, parasternal, interpektoral</td></tr>
+          <tr><td>Kuadratus lumborum, fasya transversalis</td><td>TAP, rektus kılıfı, ilioinguinal, iliohipogastrik</td></tr>
+          <tr><td>Lomber pleksus, lomber paravertebral, sakral pleksus</td><td>Femoral, adduktor kanal, fasya iliaka</td></tr>
+          <tr><td>PENG, proksimal siyatik</td><td>Subgluteal ve popliteal siyatik</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ref-note">ASRA da derin pleksus ve derin periferik bloklarda nöraksiyal kuralları uygular. Diğer bloklarda komprese edilebilirlik, damarlanma ve kanamanın sonucuna göre karar verilir. <strong>Ultrason kullanımı bekleme sürelerini kısaltmaz.</strong></p>
+
+    <h4 class="ref-h4">6. Hematom Takibi</h4>
+    <p class="ref-note">Yeni veya artan bel ağrısı, bacaklarda güçsüzlük ya da uyuşma, mesane veya barsak disfonksiyonu ve beklenenden uzun süren motor blok uyarıcıdır. <strong>Acil MR (tercihen)</strong> ve nöroşirürji değerlendirmesi gerekir. ESAIC/ESRA, endikasyon varsa dekompresyonun <strong>6 saat içinde</strong> yapılmasını önerir.</p>
+
+    <p class="ref-src"><strong>Tablo Kaynakları:</strong> Kietaibl ve ark. ESAIC/ESRA kılavuzu, Eur J Anaesthesiol 2022 (birincil metin); Kopp ve ark. ASRA 5. baskı, 2025.</p>
+  </div>
+</details>
 <div class="ai-sources"><strong>Kaynaklar:</strong> ESC 2022 Guidelines on Cardiovascular Assessment and Management of Patients Undergoing Non-Cardiac Surgery; ACC/AHA 2020 Valvular Heart Disease Guideline; ESAIC/ESRA 2022 Regional Anaesthesia &amp; Antithrombotics; PROSPECT Total Hip Arthroplasty Guideline; Miller&#x27;s Anesthesia.</div>
 <details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(21)</span></summary><div class="ai-abbr-body"><strong>HT:</strong> Hipertansiyon • <strong>TTE:</strong> Transtorasik Ekokardiyografi • <strong>EF:</strong> Ejeksiyon Fraksiyonu • <strong>EKO:</strong> Ekokardiyografi • <strong>LVEF:</strong> Sol Ventrikül Ejeksiyon Fraksiyonu • <strong>LV:</strong> Sol Ventrikül • <strong>CO:</strong> Kardiyak Debi (Cardiac Output) • <strong>SVR:</strong> Sistemik Vasküler Direnç • <strong>TEE:</strong> Transözofageal Ekokardiyografi • <strong>ESAIC:</strong> Avrupa Anesteziyoloji ve Yoğun Bakım Derneği • <strong>ESRA:</strong> Avrupa Rejyonal Anestezi Derneği • <strong>DMAH:</strong> Düşük Molekül Ağırlıklı Heparin • <strong>PROSPECT:</strong> Prosedüre Özgü Postoperatif Ağrı Yönetimi Kılavuzu • <strong>NSAİİ:</strong> Nonsteroid Antiinflamatuvar İlaç • <strong>PENG:</strong> Perikapsüler Sinir Grubu Bloğu • <strong>SIFIB:</strong> Suprainguinal Fasya İliaka Kompartman Bloğu • <strong>QLB:</strong> Quadratus Lumborum Bloğu • <strong>TXA:</strong> Traneksamik Asit • <strong>ACEi:</strong> Anjiyotensin Dönüştürücü Enzim İnhibitörü • <strong>ARB:</strong> Anjiyotensin II Reseptör Blokeri • <strong>KB:</strong> Kan Basıncı</div></details></div></div><div class="qa-block" data-qnum="192" data-examiner="Aykun Hakgör">  <div class="qa-meta">Uzmanlık Sınavı • Ökkeş • Hoca: Aykun Hakgör</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">192. Şok tipleri nelerdir ve yönetimi nasıldır?</span>  </div>  <div class="ai-answer"><p>4 Ana Şok Tipi (Weil &amp; Shubin) ve Hemodinamik Profil:</p>
 <ul>
