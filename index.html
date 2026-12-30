@@ -71,9 +71,22 @@
   }
   .doc-header-actions {
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .doc-header-row {
+    display: flex;
     align-items: center;
     gap: 6px;
     flex-wrap: wrap;
+  }
+  #navAnalyticsBtn {
+    min-width: 158px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
   }
   .doc-kicker {
     font-size: 7.6pt;
@@ -1275,10 +1288,15 @@
       </div>
     </div>
     <div class="doc-header-actions">
-      <button type="button" class="action-btn tab-active" id="navQuestionsBtn" onclick="switchMainTab('questions')">Sorular</button>
-      <button type="button" class="action-btn sim-btn" onclick="openSimulation()">Simülasyon</button>
-      <button type="button" class="action-btn hidden" id="installPwaBtn" onclick="installPwa()">Uygulamayı Yükle</button>
-      <button type="button" class="action-btn" onclick="window.print()">PDF</button>
+      <div class="doc-header-row">
+        <button type="button" class="action-btn tab-active" id="navQuestionsBtn" onclick="switchMainTab('questions')">Sorular</button>
+        <button type="button" class="action-btn sim-btn" onclick="openSimulation()">Simülasyon</button>
+        <button type="button" class="action-btn hidden" id="installPwaBtn" onclick="installPwa()">Uygulamayı Yükle</button>
+        <button type="button" class="action-btn" onclick="window.print()">PDF</button>
+      </div>
+      <div class="doc-header-row">
+        <button type="button" class="action-btn" id="navAnalyticsBtn" onclick="switchMainTab('analytics')">📊 Analiz</button>
+      </div>
     </div>
   </header>
 
@@ -1293,7 +1311,6 @@
       </div>
       <button type="button" class="action-btn sim-btn" id="showAllBtn" onclick="selectTopic('all')">Tümünü Göster</button>
       <button type="button" class="action-btn" id="toggleAllBtn" onclick="toggleAllAnswers()">Sınav Modu / Cevapları Gizle</button>
-      <button type="button" class="action-btn" id="navAnalyticsBtn" onclick="switchMainTab('analytics')">📊 Analiz</button>
       <span class="match-info" id="matchInfo">261/261</span>
     </div>
   </div>
@@ -2597,7 +2614,7 @@
 <li>Blok öncesi: <strong>7–10 gün</strong> kesilir. Kateter çekimi: İlaç altında çekilmez. Tekrar başlama: Hızlı etki başlangıcı nedeniyle kateter çekiminden <strong>6 saat</strong> sonra.</li>
 </ul>
 <details class="ai-sources"><summary class="ai-abbr-summary">Kaynakları aç</summary><div class="ai-sources-body">ESAIC/ESRA 2022 Regional Anaesthesia &amp; Antithrombotic Drugs Guidelines (Eur J Anaesthesiol); ASRA 5th Ed. Guidelines (Reg Anesth Pain Med 2025)</div></details>
-<details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(9)</span></summary><div class="ai-abbr-body"><strong>DMAH:</strong> Düşük Molekül Ağırlıklı Heparin • <strong>ESAIC:</strong> Avrupa Anesteziyoloji ve Yoğun Bakım Derneği • <strong>ESRA:</strong> Avrupa Rejyonal Anestezi Derneği • <strong>ASRA:</strong> Amerikan Rejyonal Anestezi ve Ağrı Tıbbı Derneği • <strong>UFH:</strong> Anfraksiyone Heparin • <strong>SC:</strong> Subkutan • <strong>IV:</strong> İntravenöz • <strong>CrCl:</strong> Kreatinin Klirensi • <strong>P2Y12:</strong> Trombosit P2Y12 ADP Reseptörü</div></details></div></div><div class="qa-block" data-qnum="76" data-examiner="Hacı Ahmet Alıcı">  <div class="qa-meta">2026 kış sözlüsü • İhsan • Hoca: Hacı Ahmet Alıcı</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">76. Vaka: sezaryen olan hasta 2. gün hafif baş ağrısıyla taburcu, 4. gün şiddetli baş ağrısıyla geldi</span>  </div>  <div class="ai-answer"><ul>
+<details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(9)</span></summary><div class="ai-abbr-body"><strong>ESAIC:</strong> Avrupa Anesteziyoloji ve Yoğun Bakım Derneği • <strong>ESRA:</strong> Avrupa Rejyonal Anestezi Derneği • <strong>ASRA:</strong> Amerikan Rejyonal Anestezi ve Ağrı Tıbbı Derneği • <strong>UFH:</strong> Anfraksiyone Heparin • <strong>SC:</strong> Subkutan • <strong>IV:</strong> İntravenöz • <strong>LMWH:</strong> Düşük Molekül Ağırlıklı Heparin • <strong>CrCl:</strong> Kreatinin Klirensi • <strong>P2Y12:</strong> Trombosit P2Y12 ADP Reseptörü</div></details></div></div><div class="qa-block" data-qnum="76" data-examiner="Hacı Ahmet Alıcı">  <div class="qa-meta">2026 kış sözlüsü • İhsan • Hoca: Hacı Ahmet Alıcı</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">76. Vaka: sezaryen olan hasta 2. gün hafif baş ağrısıyla taburcu, 4. gün şiddetli baş ağrısıyla geldi</span>  </div>  <div class="ai-answer"><ul>
 <li><strong>İlk yaklaşım (kırmızı bayrakları dışla!):</strong> Postpartum 4. günde şiddetli baş ağrısı ile başvuran sezaryen hastasında ilk akla <strong>postdural ponksiyon baş ağrısı (PDPH)</strong> gelse de, hayatı tehdit eden nedenler (preeklampsi, subdural hematom, CVST, menenjit, SAK) <strong>kesinlikle dışlanmalıdır</strong>.</li>
 <li><strong>Acil vital bulgular ve ABC:</strong> <strong>Kan basıncı</strong> (postpartum preeklampsi/eklampsi 4–6 haftaya kadar gelişebilir!), <strong>ateş</strong> (menenjit), nabız, SpO2, solunum sayısı ve <strong>GKS/bilinç durumu</strong> hemen değerlendirilir.</li>
 <li><strong>Odaklı anamnez:</strong></li>
