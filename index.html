@@ -870,6 +870,8 @@
     border-radius: 8px;
     padding: 12px 14px;
     margin-bottom: 14px;
+    max-width: 100%;
+    overflow: hidden;
   }
   .an-panel-head {
     display: flex;
@@ -898,6 +900,9 @@
     border: 1.5px solid #e2e8f0;
     border-radius: 6px;
     cursor: pointer;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
     transition: border-color 0.12s, background 0.12s;
   }
   .jury-card:hover { border-color: #94a3b8; }
@@ -907,19 +912,29 @@
   }
   .jury-card input {
     margin: 2px 0 0 0;
+    flex-shrink: 0;
     accent-color: #1f3864;
   }
   .jury-info {
     flex: 1;
     min-width: 0;
+    overflow: hidden;
   }
   .jury-name {
     font-size: 8.5pt;
     font-weight: 700;
     color: #0f172a;
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 4px;
+    min-width: 0;
+  }
+  .jury-name > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .jury-cnt {
     font-size: 7.4pt;
@@ -1086,10 +1101,14 @@
     .jury-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 720px) {
-    .sim-topic-grid, .an-cards-grid { grid-template-columns: 1fr; }
-    .rep-summary, .an-kpi-row, .jury-grid { grid-template-columns: repeat(2, 1fr); }
-    .prob-row { grid-template-columns: 1fr 70px; }
+    .sim-topic-grid, .an-cards-grid { grid-template-columns: minmax(0, 1fr); }
+    .rep-summary, .an-kpi-row, .jury-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .prob-row { grid-template-columns: minmax(0, 1fr) 70px; }
     .prob-bar-bg, .prob-who { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .jury-grid { grid-template-columns: minmax(0, 1fr); }
+    .an-panel { padding: 10px 10px; }
   }
   @media (max-width: 1100px) {
     .toc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2311,7 +2330,7 @@
 <li>Blok öncesi: <strong>7–10 gün</strong> kesilir. Kateter çekimi: İlaç altında çekilmez. Tekrar başlama: Hızlı etki başlangıcı nedeniyle kateter çekiminden <strong>6 saat</strong> sonra.</li>
 </ul>
 <div class="ai-sources"><strong>Kaynaklar:</strong> ESAIC/ESRA 2022 Regional Anaesthesia &amp; Antithrombotic Drugs Guidelines (Eur J Anaesthesiol); ASRA 5th Ed. Guidelines (Reg Anesth Pain Med 2025)</div>
-<details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(9)</span></summary><div class="ai-abbr-body"><strong>DMAH:</strong> Düşük Molekül Ağırlıklı Heparin • <strong>ESAIC:</strong> Avrupa Anesteziyoloji ve Yoğun Bakım Derneği • <strong>ESRA:</strong> Avrupa Rejyonal Anestezi Derneği • <strong>ASRA:</strong> Amerikan Rejyonal Anestezi ve Ağrı Tıbbı Derneği • <strong>UFH:</strong> Anfraksiyone Heparin • <strong>SC:</strong> Subkutan • <strong>IV:</strong> İntravenöz • <strong>CrCl:</strong> Kreatinin Klirensi • <strong>P2Y12:</strong> Trombosit P2Y12 ADP Reseptörü</div></details></div></div><div class="qa-block" data-qnum="75" data-examiner="Hacı Ahmet Alıcı">  <div class="qa-meta">2026 kış sözlüsü • İhsan • Hoca: Hacı Ahmet Alıcı</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">75. Vaka: sezaryen olan hasta 2. gün hafif baş ağrısıyla taburcu, 4. gün şiddetli baş ağrısıyla geldi</span>  </div>  <div class="ai-answer"><ul>
+<details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(9)</span></summary><div class="ai-abbr-body"><strong>ESAIC:</strong> Avrupa Anesteziyoloji ve Yoğun Bakım Derneği • <strong>ESRA:</strong> Avrupa Rejyonal Anestezi Derneği • <strong>ASRA:</strong> Amerikan Rejyonal Anestezi ve Ağrı Tıbbı Derneği • <strong>UFH:</strong> Anfraksiyone Heparin • <strong>SC:</strong> Subkutan • <strong>IV:</strong> İntravenöz • <strong>LMWH:</strong> Düşük Molekül Ağırlıklı Heparin • <strong>CrCl:</strong> Kreatinin Klirensi • <strong>P2Y12:</strong> Trombosit P2Y12 ADP Reseptörü</div></details></div></div><div class="qa-block" data-qnum="75" data-examiner="Hacı Ahmet Alıcı">  <div class="qa-meta">2026 kış sözlüsü • İhsan • Hoca: Hacı Ahmet Alıcı</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">75. Vaka: sezaryen olan hasta 2. gün hafif baş ağrısıyla taburcu, 4. gün şiddetli baş ağrısıyla geldi</span>  </div>  <div class="ai-answer"><ul>
 <li><strong>İlk yaklaşım (kırmızı bayrakları dışla!):</strong> Postpartum 4. günde şiddetli baş ağrısı ile başvuran sezaryen hastasında ilk akla <strong>postdural ponksiyon baş ağrısı (PDPH)</strong> gelse de, hayatı tehdit eden nedenler (preeklampsi, subdural hematom, CVST, menenjit, SAK) <strong>kesinlikle dışlanmalıdır</strong>.</li>
 <li><strong>Acil vital bulgular ve ABC:</strong> <strong>Kan basıncı</strong> (postpartum preeklampsi/eklampsi 4–6 haftaya kadar gelişebilir!), <strong>ateş</strong> (menenjit), nabız, SpO2, solunum sayısı ve <strong>GKS/bilinç durumu</strong> hemen değerlendirilir.</li>
 <li><strong>Odaklı anamnez:</strong></li>
