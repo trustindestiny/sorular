@@ -1025,6 +1025,19 @@
     font-size: 7.6pt;
     white-space: nowrap;
   }
+  .an-mini-row.clickable {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px 4px;
+    margin-left: -4px;
+    margin-right: -4px;
+  }
+  .an-mini-row.clickable:hover {
+    background: #f1f5f9;
+  }
+  .an-mini-fill.muted {
+    background: #94a3b8;
+  }
   .ex-chip {
     display: inline-flex;
     align-items: center;
@@ -2298,7 +2311,7 @@
 <li>Blok öncesi: <strong>7–10 gün</strong> kesilir. Kateter çekimi: İlaç altında çekilmez. Tekrar başlama: Hızlı etki başlangıcı nedeniyle kateter çekiminden <strong>6 saat</strong> sonra.</li>
 </ul>
 <div class="ai-sources"><strong>Kaynaklar:</strong> ESAIC/ESRA 2022 Regional Anaesthesia &amp; Antithrombotic Drugs Guidelines (Eur J Anaesthesiol); ASRA 5th Ed. Guidelines (Reg Anesth Pain Med 2025)</div>
-<details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(9)</span></summary><div class="ai-abbr-body"><strong>ESAIC:</strong> Avrupa Anesteziyoloji ve Yoğun Bakım Derneği • <strong>ESRA:</strong> Avrupa Rejyonal Anestezi Derneği • <strong>ASRA:</strong> Amerikan Rejyonal Anestezi ve Ağrı Tıbbı Derneği • <strong>UFH:</strong> Anfraksiyone Heparin • <strong>SC:</strong> Subkutan • <strong>IV:</strong> İntravenöz • <strong>LMWH:</strong> Düşük Molekül Ağırlıklı Heparin • <strong>CrCl:</strong> Kreatinin Klirensi • <strong>P2Y12:</strong> Trombosit P2Y12 ADP Reseptörü</div></details></div></div><div class="qa-block" data-qnum="75" data-examiner="Hacı Ahmet Alıcı">  <div class="qa-meta">2026 kış sözlüsü • İhsan • Hoca: Hacı Ahmet Alıcı</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">75. Vaka: sezaryen olan hasta 2. gün hafif baş ağrısıyla taburcu, 4. gün şiddetli baş ağrısıyla geldi</span>  </div>  <div class="ai-answer"><ul>
+<details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(9)</span></summary><div class="ai-abbr-body"><strong>DMAH:</strong> Düşük Molekül Ağırlıklı Heparin • <strong>ESAIC:</strong> Avrupa Anesteziyoloji ve Yoğun Bakım Derneği • <strong>ESRA:</strong> Avrupa Rejyonal Anestezi Derneği • <strong>ASRA:</strong> Amerikan Rejyonal Anestezi ve Ağrı Tıbbı Derneği • <strong>UFH:</strong> Anfraksiyone Heparin • <strong>SC:</strong> Subkutan • <strong>IV:</strong> İntravenöz • <strong>CrCl:</strong> Kreatinin Klirensi • <strong>P2Y12:</strong> Trombosit P2Y12 ADP Reseptörü</div></details></div></div><div class="qa-block" data-qnum="75" data-examiner="Hacı Ahmet Alıcı">  <div class="qa-meta">2026 kış sözlüsü • İhsan • Hoca: Hacı Ahmet Alıcı</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">75. Vaka: sezaryen olan hasta 2. gün hafif baş ağrısıyla taburcu, 4. gün şiddetli baş ağrısıyla geldi</span>  </div>  <div class="ai-answer"><ul>
 <li><strong>İlk yaklaşım (kırmızı bayrakları dışla!):</strong> Postpartum 4. günde şiddetli baş ağrısı ile başvuran sezaryen hastasında ilk akla <strong>postdural ponksiyon baş ağrısı (PDPH)</strong> gelse de, hayatı tehdit eden nedenler (preeklampsi, subdural hematom, CVST, menenjit, SAK) <strong>kesinlikle dışlanmalıdır</strong>.</li>
 <li><strong>Acil vital bulgular ve ABC:</strong> <strong>Kan basıncı</strong> (postpartum preeklampsi/eklampsi 4–6 haftaya kadar gelişebilir!), <strong>ateş</strong> (menenjit), nabız, SpO2, solunum sayısı ve <strong>GKS/bilinç durumu</strong> hemen değerlendirilir.</li>
 <li><strong>Odaklı anamnez:</strong></li>
@@ -5767,7 +5780,7 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
       </div>`;
     }).join('');
 
-    // 3. Build By-Topic Cards (sorted 1..14)
+    // 3. Build By-Topic Cards (sorted 1..14) — same bar-row layout as By-Examiner
     document.getElementById('anTopicCards').innerHTML = simTopics.map(t => {
       const items = simData.filter(d => d.topicId === t.id);
       const counts = {};
@@ -5776,23 +5789,42 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
         if (!it.examiner) unknownCnt++;
         else counts[it.examiner] = (counts[it.examiner] || 0) + 1;
       });
-      const chips = Object.entries(counts)
+      const rows = Object.entries(counts)
         .sort((a, b) => b[1] - a[1])
         .map(([name, cnt]) => {
           const pct = Math.round((cnt / items.length) * 100);
-          return `<button type="button" class="ex-chip" onclick="jumpToExaminerInJury('${name.replace(/'/g, "\\'")}')">${name} <span>(${cnt} • %${pct})</span></button>`;
+          return `<div class="an-mini-row clickable" onclick="jumpToExaminerInJury('${name.replace(/'/g, "\\'")}')" title="Jüri Tahminleyici'de gör">
+            <span class="an-mini-lbl">${name}</span>
+            <div class="an-mini-bar"><div class="an-mini-fill" style="width:${pct}%"></div></div>
+            <span class="an-mini-val">${cnt} (%${pct})</span>
+          </div>`;
         }).join('');
-      const mutedChip = unknownCnt > 0
-        ? `<button type="button" class="ex-chip muted" style="cursor:pointer;" onclick="jumpToExaminerInJury('${UNASSIGNED_LABEL}')">${UNASSIGNED_LABEL} <span>(${unknownCnt} • %${Math.round((unknownCnt / items.length) * 100)})</span></button>`
+      const mutedRow = unknownCnt > 0
+        ? (() => {
+            const pct = Math.round((unknownCnt / items.length) * 100);
+            return `<div class="an-mini-row clickable" onclick="jumpToExaminerInJury('${UNASSIGNED_LABEL}')" title="Jüri Tahminleyici'de gör">
+              <span class="an-mini-lbl" style="color:#64748b;">${UNASSIGNED_LABEL}</span>
+              <div class="an-mini-bar"><div class="an-mini-fill muted" style="width:${pct}%"></div></div>
+              <span class="an-mini-val" style="color:#64748b;">${unknownCnt} (%${pct})</span>
+            </div>`;
+          })()
         : '';
       return `<div class="an-card">
         <div class="an-card-head">
           <span class="an-card-title">${t.title}</span>
-          <span class="jury-cnt">${items.length} soru</span>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <span class="jury-cnt">${items.length} soru</span>
+            <button type="button" class="sim-link-btn" onclick="jumpToTopicFromAnalytics('${t.id}')">Soruları Gör →</button>
+          </div>
         </div>
-        <div>${chips || ''}${mutedChip}</div>
+        ${rows}${mutedRow}
       </div>`;
     }).join('');
+  }
+
+  function jumpToTopicFromAnalytics(tid) {
+    switchMainTab('questions');
+    selectTopic(tid);
   }
 
   function jumpToExaminerInJury(exName) {
