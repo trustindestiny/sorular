@@ -84,14 +84,10 @@
     font-size: 8.5pt;
     border-radius: 6px;
   }
-  .doc-header-actions .sim-btn {
-    background: #eef4ff;
-    color: #1d4ed8;
-    border-color: #bfdbfe;
-  }
-  .doc-header-actions .sim-btn:hover {
-    background: #dbeafe;
-    border-color: #93c5fd;
+  .doc-header-actions .action-btn:active {
+    background: #1f3864;
+    color: #ffffff;
+    border-color: #1f3864;
   }
   #installPwaBtn {
     grid-column: 1 / -1;
@@ -1315,7 +1311,7 @@
     </div>
     <div class="doc-header-actions">
       <button type="button" class="action-btn tab-active" id="navQuestionsBtn" onclick="switchMainTab('questions')">📚 Sorular</button>
-      <button type="button" class="action-btn sim-btn" onclick="openSimulation()">🎯 Simülasyon</button>
+      <button type="button" class="action-btn" id="navSimBtn" onclick="openSimulation()">🎯 Simülasyon</button>
       <button type="button" class="action-btn" id="navAnalyticsBtn" onclick="switchMainTab('analytics')">📊 Analiz</button>
       <button type="button" class="action-btn" onclick="window.print()">📄 PDF</button>
       <button type="button" class="action-btn hidden" id="installPwaBtn" onclick="installPwa()">📲 Uygulamayı Yükle</button>
@@ -2562,7 +2558,7 @@
 <li><strong>5. Prasugrel (güçlü/hızlı P2Y12 inhibitörü):</strong></li>
 <li>Blok öncesi: <strong>7–10 gün</strong> kesilir. Kateter çekimi: İlaç altında çekilmez. Tekrar başlama: Hızlı etki başlangıcı nedeniyle kateter çekiminden <strong>6 saat</strong> sonra.</li>
 </ul>
-<div class="ai-meta-toggles"><details class="ai-sources"><summary class="ai-abbr-summary">Kaynakları aç</summary><div class="ai-sources-body">ESAIC/ESRA 2022 Regional Anaesthesia &amp; Antithrombotic Drugs Guidelines (Eur J Anaesthesiol); ASRA 5th Ed. Guidelines (Reg Anesth Pain Med 2025)</div></details><details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(9)</span></summary><div class="ai-abbr-body"><strong>DMAH:</strong> Düşük Molekül Ağırlıklı Heparin • <strong>ESAIC:</strong> Avrupa Anesteziyoloji ve Yoğun Bakım Derneği • <strong>ESRA:</strong> Avrupa Rejyonal Anestezi Derneği • <strong>ASRA:</strong> Amerikan Rejyonal Anestezi ve Ağrı Tıbbı Derneği • <strong>UFH:</strong> Anfraksiyone Heparin • <strong>SC:</strong> Subkutan • <strong>IV:</strong> İntravenöz • <strong>CrCl:</strong> Kreatinin Klirensi • <strong>P2Y12:</strong> Trombosit P2Y12 ADP Reseptörü</div></details></div></div></div><div class="qa-block" data-qnum="76" data-examiner="Hacı Ahmet Alıcı">  <div class="qa-meta">2026 kış sözlüsü • İhsan • Hoca: Hacı Ahmet Alıcı</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">76. Vaka: sezaryen olan hasta 2. gün hafif baş ağrısıyla taburcu, 4. gün şiddetli baş ağrısıyla geldi</span>  </div>  <div class="ai-answer"><ul>
+<div class="ai-meta-toggles"><details class="ai-sources"><summary class="ai-abbr-summary">Kaynakları aç</summary><div class="ai-sources-body">ESAIC/ESRA 2022 Regional Anaesthesia &amp; Antithrombotic Drugs Guidelines (Eur J Anaesthesiol); ASRA 5th Ed. Guidelines (Reg Anesth Pain Med 2025)</div></details><details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(9)</span></summary><div class="ai-abbr-body"><strong>ESAIC:</strong> Avrupa Anesteziyoloji ve Yoğun Bakım Derneği • <strong>ESRA:</strong> Avrupa Rejyonal Anestezi Derneği • <strong>ASRA:</strong> Amerikan Rejyonal Anestezi ve Ağrı Tıbbı Derneği • <strong>UFH:</strong> Anfraksiyone Heparin • <strong>SC:</strong> Subkutan • <strong>IV:</strong> İntravenöz • <strong>LMWH:</strong> Düşük Molekül Ağırlıklı Heparin • <strong>CrCl:</strong> Kreatinin Klirensi • <strong>P2Y12:</strong> Trombosit P2Y12 ADP Reseptörü</div></details></div></div></div><div class="qa-block" data-qnum="76" data-examiner="Hacı Ahmet Alıcı">  <div class="qa-meta">2026 kış sözlüsü • İhsan • Hoca: Hacı Ahmet Alıcı</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">76. Vaka: sezaryen olan hasta 2. gün hafif baş ağrısıyla taburcu, 4. gün şiddetli baş ağrısıyla geldi</span>  </div>  <div class="ai-answer"><ul>
 <li><strong>İlk yaklaşım (kırmızı bayrakları dışla!):</strong> Postpartum 4. günde şiddetli baş ağrısı ile başvuran sezaryen hastasında ilk akla <strong>postdural ponksiyon baş ağrısı (PDPH)</strong> gelse de, hayatı tehdit eden nedenler (preeklampsi, subdural hematom, CVST, menenjit, SAK) <strong>kesinlikle dışlanmalıdır</strong>.</li>
 <li><strong>Acil vital bulgular ve ABC:</strong> <strong>Kan basıncı</strong> (postpartum preeklampsi/eklampsi 4–6 haftaya kadar gelişebilir!), <strong>ateş</strong> (menenjit), nabız, SpO2, solunum sayısı ve <strong>GKS/bilinç durumu</strong> hemen değerlendirilir.</li>
 <li><strong>Odaklı anamnez:</strong></li>
@@ -3172,7 +3168,7 @@
 <li><strong>IMV (Aralıklı Zorunlu Ventilasyon):</strong> Belirli sayıda zorunlu solunum arasına hasta spontan solunum ekleyebilir: VC-SIMV, PC-SIMV, SIMV+PS, APRV, BiLEVEL.</li>
 <li><strong>CSV (Sürekli Spontan Ventilasyon):</strong> Tüm solunumlar hasta tarafından tetiklenir ve sonlandırılır: PSV, CPAP, VS (volüm destek), PAV, NAVA.</li>
 </ul>
-<div class="ai-meta-toggles"><details class="ai-sources"><summary class="ai-abbr-summary">Kaynakları aç</summary><div class="ai-sources-body">Marino&#x27;s The ICU Book; Chatburn RL Ventilator Classification (Respir Care); Tobin Principles and Practice of Mechanical Ventilation</div></details><details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(15)</span></summary><div class="ai-abbr-body"><strong>İMV:</strong> İnvaziv Mekanik Ventilasyon • <strong>ETT:</strong> Endotrakeal Tüp • <strong>NİV:</strong> Non-İnvaziv Mekanik Ventilasyon • <strong>CPAP:</strong> Sürekli Pozitif Havayolu Basıncı • <strong>BiPAP:</strong> İki Düzeyli Pozitif Havayolu Basıncı • <strong>PSV:</strong> Basınç Destekli Ventilasyon (Pressure Support Ventilation) • <strong>PRVC:</strong> Basınç Regüleli Volüm Kontrollü Ventilasyon • <strong>CMV:</strong> Kontrollü Mekanik Ventilasyon • <strong>VC-CMV:</strong> Volüm Kontrollü Sürekli Zorunlu Ventilasyon • <strong>AC-VC:</strong> Asiste-Kontrol Volüm Kontrollü Ventilasyon • <strong>PC-CMV:</strong> Basınç Kontrollü Sürekli Zorunlu Ventilasyon • <strong>SIMV:</strong> Senkronize Aralıklı Zorunlu Ventilasyon • <strong>PS:</strong> Basınç Desteği (Pressure Support) • <strong>APRV:</strong> Havayolu Basınç Serbestleştirme Ventilasyonu • <strong>CSV:</strong> Sürekli Spontan Ventilasyon</div></details></div></div></div><div class="qa-block" data-qnum="119" data-examiner="Hüseyin Öz">  <div class="qa-meta">Önceki dönemler • Anıl • Hoca: Hüseyin Öz</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">119. Siklusları bitiren etkenler</span>  </div>  <div class="ai-answer"><p>Mekanik ventilasyonda <strong>siklus (cycling)</strong> değişkeni, inspiryum fazını sonlandırıp ekspiryum fazını başlatan fiziksel parametredir. Temel olarak dört ana siklus mekanizması vardır:</p>
+<div class="ai-meta-toggles"><details class="ai-sources"><summary class="ai-abbr-summary">Kaynakları aç</summary><div class="ai-sources-body">Marino&#x27;s The ICU Book; Chatburn RL Ventilator Classification (Respir Care); Tobin Principles and Practice of Mechanical Ventilation</div></details><details class="ai-abbr"><summary class="ai-abbr-summary">Kısaltmaları aç <span class="ai-abbr-count">(15)</span></summary><div class="ai-abbr-body"><strong>ETT:</strong> Endotrakeal Tüp • <strong>NİV:</strong> Non-İnvaziv Mekanik Ventilasyon • <strong>CPAP:</strong> Sürekli Pozitif Havayolu Basıncı • <strong>BiPAP:</strong> İki Düzeyli Pozitif Havayolu Basıncı • <strong>PSV:</strong> Basınç Destekli Ventilasyon (Pressure Support Ventilation) • <strong>PRVC:</strong> Basınç Regüleli Volüm Kontrollü Ventilasyon • <strong>CMV:</strong> Kontrollü Mekanik Ventilasyon • <strong>VC-CMV:</strong> Volüm Kontrollü Sürekli Zorunlu Ventilasyon • <strong>AC-VC:</strong> Asiste-Kontrol Volüm Kontrollü Ventilasyon • <strong>PC-CMV:</strong> Basınç Kontrollü Sürekli Zorunlu Ventilasyon • <strong>IMV:</strong> İnvaziv Mekanik Ventilasyon • <strong>SIMV:</strong> Senkronize Aralıklı Zorunlu Ventilasyon • <strong>PS:</strong> Basınç Desteği (Pressure Support) • <strong>APRV:</strong> Havayolu Basınç Serbestleştirme Ventilasyonu • <strong>CSV:</strong> Sürekli Spontan Ventilasyon</div></details></div></div></div><div class="qa-block" data-qnum="119" data-examiner="Hüseyin Öz">  <div class="qa-meta">Önceki dönemler • Anıl • Hoca: Hüseyin Öz</div>  <div class="question" onclick="toggleOne(this)" title="Yanıtı gizle / göster">    <span class="q-highlight">119. Siklusları bitiren etkenler</span>  </div>  <div class="ai-answer"><p>Mekanik ventilasyonda <strong>siklus (cycling)</strong> değişkeni, inspiryum fazını sonlandırıp ekspiryum fazını başlatan fiziksel parametredir. Temel olarak dört ana siklus mekanizması vardır:</p>
 <ul>
 <li><strong>1. Volüm Sikluslu:</strong> Önceden ayarlanan <strong>tidal volüm (Vt)</strong> hastaya ulaştırıldığında inspiryum biter (klasik VC-CMV/AC-VC modları).</li>
 <li><strong>2. Zaman Sikluslu:</strong> Önceden belirlenen <strong>inspiryum süresi (Ti)</strong> veya I:E oranı dolduğunda inspiryum sonlanır (PC-CMV, PRVC, APRV ve birçok modern ventilatörde VC-CMV).</li>
@@ -5679,6 +5675,8 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
   }
 
   function openSimulation() {
+    const sb = document.getElementById('navSimBtn');
+    if (sb) sb.classList.add('tab-active');
     document.getElementById('simOverlay').classList.remove('hidden');
     document.body.style.overflow = 'hidden';
     resetToSetup();
@@ -5686,6 +5684,8 @@ MCA ◄── ICA (Sağ)               ICA (Sol) ──► MCA
 
   function closeSimulation() {
     stopSimTimer();
+    const sb = document.getElementById('navSimBtn');
+    if (sb) sb.classList.remove('tab-active');
     document.getElementById('simOverlay').classList.add('hidden');
     document.body.style.overflow = '';
     simActiveStage = null;
